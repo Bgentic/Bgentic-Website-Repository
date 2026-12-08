@@ -21,7 +21,8 @@ export const servicesPage = {
     description:
       "A one-minute film. A business's calendars, spreadsheets, inboxes and pipeline sit in separate tools, and leads slip through. Then Bgentic: the CRM pipeline, a website built fast and built to convert, an automation running step by step, and search results where buyers look. It ends with every tool pulled into one system.",
   },
-  // the connected showcase: one slide per service, each with a screen of it at work
+  // the connected showcase: one slide per service, each with a screen of it at work, and the blog article that goes
+  // deeper on it (`guide`)
   showcase: {
     title: "See each one at work.",
     intro: "Pick a service to see the screen your team would use. Every one plugs into the others.",
@@ -31,18 +32,21 @@ export const servicesPage = {
         tab: "CRM",
         image: "/images/services/crm.webp",
         imageAlt: "A sales pipeline in the Bgentic CRM, with deals in each stage",
+        guide: { label: "Choosing a CRM for a small business", href: "/blog/small-business-crm-australia" },
       },
       {
         service: "automations",
         tab: "Automations",
         image: "/images/services/automations.webp",
         imageAlt: "An appointment confirmation workflow: every branch of messages, reminders and updates it runs",
+        guide: { label: "What to automate first", href: "/blog/ai-automation-for-mechanics-and-tradies" },
       },
       {
         service: "websites",
         tab: "Websites",
         image: "/images/services/websites.jpg",
         imageAlt: "npptrafficsolutions.com.au, a site Bgentic built and runs",
+        guide: { label: "How AI search picks who to recommend", href: "/blog/what-is-aeo" },
       },
       {
         service: "seo-marketing",
@@ -51,8 +55,17 @@ export const servicesPage = {
         imageAlt: "A sample of the SEO agent's daily report",
         // the only screen that isn't real yet, so it says so
         tag: "Sample",
+        guide: { label: "How AI search picks who to recommend", href: "/blog/what-is-aeo" },
       },
-    ] satisfies { service: ServiceSlug; tab: string; image: string; imageAlt: string; tag?: string }[],
+    ] satisfies {
+      service: ServiceSlug
+      tab: string
+      image: string
+      imageAlt: string
+      tag?: string
+      /** the article that goes deeper, linked under the service's one line */
+      guide?: { label: string; href: string }
+    }[],
   },
   path: {
     title: "How the six fit together.",

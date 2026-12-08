@@ -596,7 +596,7 @@ We retain Contact Data for as long as your account is active, then for the 30 da
     "Bgentic Pty Ltd",
     "ACN 699 335 754. ABN 27 699 335 754.",
     "Sydney, New South Wales, Australia",
-    "info@bgentic.io . 0422 246 085",
+    "info@bgentic.io . 0485 080 943",
     "Terms of Service version 1.0. Effective 11 August 2026.",
   ],
   seeAlso: { label: "Privacy Policy", href: "/privacy" },
@@ -747,7 +747,7 @@ We take reasonable steps to protect personal information from misuse, interferen
 - selecting service providers with recognised security practices;
 - prompt destruction or de identification of information we no longer need.
 
-No system can be completely secure. If you believe your account has been compromised, contact us immediately at info@bgentic.io or 0422 246 085.
+No system can be completely secure. If you believe your account has been compromised, contact us immediately at info@bgentic.io or 0485 080 943.
 
 ## 12. How long we keep it
 
@@ -797,7 +797,7 @@ Our services are for businesses. We do not knowingly collect personal informatio
 
 If you think we have breached the Australian Privacy Principles or mishandled your personal information, please tell us. We take complaints seriously and want the chance to fix it.
 
-1. **Contact our Privacy Officer.** Bayan Jahani, info@bgentic.io or 0422 246 085. Please describe what happened and what outcome you are seeking.
+1. **Contact our Privacy Officer.** Bayan Jahani, info@bgentic.io or 0485 080 943. Please describe what happened and what outcome you are seeking.
 2. We will acknowledge your complaint within 5 business days and investigate it.
 3. We will respond in writing within 30 days with our findings and what we propose to do. If we need longer, we will tell you why and when to expect a response.
 
@@ -819,14 +819,14 @@ For any privacy question, request or complaint:
 
 - **Privacy Officer:** Bayan Jahani
 - **Email:** info@bgentic.io
-- **Phone:** 0422 246 085
+- **Phone:** 0485 080 943
 - **Postal address:** available on request by emailing us
 `,
   closing: [
     "Bgentic Pty Ltd",
     "ACN 699 335 754. ABN 27 699 335 754.",
     "Sydney, New South Wales, Australia",
-    "info@bgentic.io, 0422 246 085",
+    "info@bgentic.io, 0485 080 943",
     "Privacy Policy version 1.0. Effective 11 August 2026.",
   ],
   seeAlso: { label: "Terms of Service", href: "/terms" },

@@ -13,8 +13,10 @@
 // new screen opens over the old one through an expanding aperture. It moves on by itself every 6 seconds while it's
 // on screen, whether or not anyone clicks: picking a service only restarts the count from there. It holds only while
 // keyboard focus is inside it, so someone tabbing through can read. Under reduced motion it never moves by itself and
-// changes without the aperture.
+// changes without the aperture. Under each service's one line, a link to the blog article that goes deeper on it.
+// Every service's words are in the page's HTML: the picked one shows in the card, the others wait there hidden.
 import * as React from "react"
+import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import type { ServiceSlug } from "@/content/services"
 import { cn } from "@/lib/utils"
@@ -29,6 +31,8 @@ export type ShowcaseItem = {
   image: string
   imageAlt: string
   tag?: string
+  /** a blog article on the service, linked under its one line */
+  guide?: { label: string; href: string }
 }
 
 const AUTOPLAY_MS = 6000
@@ -41,6 +45,28 @@ function Neck({ className }: { className?: string }) {
     <svg className={cn("showcase-neck", className)} viewBox="0 0 16 64" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 Q8 22 16 0 L16 64 Q8 42 0 64 Z" />
     </svg>
+  )
+}
+
+/** a service's words: the headline, its one line with the article that goes deeper under it (the pair sits in the
+ *  middle of the card), and the chips at the foot */
+function Words({ item }: { item: ShowcaseItem }) {
+  return (
+    <>
+      <h3 className="showcase-headline">{item.headline}</h3>
+      <div className="showcase-middle">
+        <p className="showcase-summary">{item.summary}</p>
+        {item.guide && (
+          <Link href={item.guide.href} className="link-quiet showcase-guide">
+            {item.guide.label}
+          </Link>
+        )}
+      </div>
+      <div className="showcase-chips">
+        <span className="showcase-chip showcase-chip-name">{item.name}</span>
+        <span className="showcase-chip">{item.highlights.join(" · ")}</span>
+      </div>
+    </>
   )
 }
 
@@ -156,14 +182,18 @@ export function ConnectedShowcase({ items }: { items: ShowcaseItem[] }) {
                 transition={reduced ? { duration: 0.15 } : RISE}
                 className="flex h-full flex-col"
               >
-                <h3 className="showcase-headline">{item.headline}</h3>
-                <p className="showcase-summary">{item.summary}</p>
-                <div className="showcase-chips">
-                  <span className="showcase-chip showcase-chip-name">{item.name}</span>
-                  <span className="showcase-chip">{item.highlights.join(" · ")}</span>
-                </div>
+                <Words item={item} />
               </motion.div>
             </AnimatePresence>
+            {/* the other services' words too, hidden until their tab is picked, so every service and the article
+                linked under it is in the page's HTML for search engines */}
+            {items.map((it, i) =>
+              i === active ? null : (
+                <div key={it.service} hidden>
+                  <Words item={it} />
+                </div>
+              ),
+            )}
           </div>
 
           <div className="showcase-screen">

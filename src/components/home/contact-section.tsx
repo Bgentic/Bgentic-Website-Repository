@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, CalendarDays, Mail } from "lucide-react"
+import { ArrowRight, CalendarDays, Mail, Users } from "lucide-react"
 import { ContactForm } from "@/components/site/contact-form"
 import { buttonVariants } from "@/components/ui/button-variants"
 import { contact } from "@/content/home"
@@ -8,8 +8,9 @@ import { CONTACT_EMAIL } from "@/content/site"
 // 07 · The close: one next step. The promise and what happens after you send on the left, the form in a lit glass
 // panel on the right, and the other way in under the form: a call booked straight on the calendar (/contact). The
 // page's strongest light sits here, still faint. Styles: the 07 section of depth.css.
-// (/contact opens on its own booking section instead: components/contact/booking-section.tsx.)
-export function ContactSection() {
+// (/contact opens on its own booking section instead: components/contact/booking-section.tsx.) `founders` adds "Meet
+// the founders" (/about) under the email address: home asks for it, the other pages don't.
+export function ContactSection({ founders = false }: { founders?: boolean }) {
   return (
     <section className="section contact-x edge" aria-labelledby="contact-title">
       <div className="container-b grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -34,6 +35,12 @@ export function ContactSection() {
               <Mail className="size-4" aria-hidden="true" />
               {CONTACT_EMAIL}
             </a>
+            {founders && (
+              <Link href={contact.founders.href} className="link-quiet inline-flex items-center gap-2 text-[15px]">
+                <Users className="size-4" aria-hidden="true" />
+                {contact.founders.label}
+              </Link>
+            )}
           </div>
         </div>
         <div className="lg:col-span-7">

@@ -4,6 +4,7 @@
 @import "../styles/tokens.css";
 @import "../styles/depth.css";
 @import "../styles/crm.css";
+@import "../styles/editorial.css";
 
 /* Retired code kept for restoring (src/archive/pricing/README.md): its classes stay out of the stylesheet. */
 @source not "../archive";

@@ -336,6 +336,51 @@ The 21st.dev "cinematic" motion footer (`src/components/ui/motion-footer.tsx`), 
 ### Legal pages (/terms, /privacy)
 The Terms of Service and the Privacy Policy, word for word (`content/legal.ts`, version 1.0, effective 11 August 2026; locked, change only with sign-off), set by one layout (`components/legal/legal-document.tsx`). A navy opening: the title, the company line and the version in slate, the intro as a lede, and (for the terms) the key clauses as glass chips. Then the document on cream at a 46rem measure: the contents in a sticky 15rem column from 1024px (folded into a paper card above the text on phones); each section an anchor (`#s-07`, `#s-13a`, `#schedule-1`) under a hairline, its number in tabular slate before the title; bold lead-ins in ink; lists with small light-blue marks (lettered lists without); the three "read this" callouts lifted on paper; tables ruled with hairlines and scrolling sideways on phones; email addresses and phone numbers link themselves. A closing block with the company's details and a link to the other document.
 
+### About (/about)
+Every word is in `content/about.ts`; styles in `styles/editorial.css` ("about"). Template copy carries a dashed **Placeholder** tag (`components/site/placeholder-tag.tsx`). The page stays `noindex` while the story is `placeholder: true` or any team member has no `photo`. Each band below the opening has its own layout (2026-12-07, third pass at the user's request: a bento, a stepped story stage and the team-02 component replaced the ledger, the photo spread and the portrait grid), so the page reads as a sequence rather than one pattern repeated.
+- **Bands:**
+  1. **Navy:** "We build it. Then we stay." beside a `.plan-glass` company card: the logo and the company's real facts (name, city, ACN).
+  2. **Cream:** what we stand for, as a bento of four pictured tiles (`components/about/principles.tsx`).
+     - **Layout:** the heading and intro split across the top from 1024px. The grid has 12 columns from 1024px (7 + 5, then 5 + 7), so the two wide navy tiles ("We stay", "Plain and specific") sit on a diagonal with the two paper tiles. From 768px the paper pair shares a row between them; on phones it is one column.
+     - **Tile:** the rule in Geist (28–40px, weight 600, -0.04em) and its reason in body text, over a picture of it at work. Paper tiles use `--paper`; navy tiles are lit from the top left.
+       - "We stay": the method on a rail; the line runs on past Support and off the tile, with a live status card above.
+       - "We show it working": missed call, text sent and booked, arriving on a navy screen.
+       - "People first": the team's own initials in focus, with blurred software behind.
+       - "Plain and specific": an example plan on a cream sheet, its last row the thing we'd leave to a person.
+       - Anything that looks like real data carries an **Example** tag.
+     - **Motion:** each picture plays once as its tile enters (RevealScope). The rail draws, the notifications drop in on the spring, the software racks out of focus and the plan's marks tick in. The words never move.
+  3. **Navy:** how Bgentic started, told beside a stage that changes as you read (`origin-story.tsx`, `story-steps.tsx`).
+     - **Layout:** the chapters scroll on the left with a rail and a dot marking the one being read; the others drop to 40%. The stage stays centred under the menu bar on the right. On phones and tablets it docks under the menu bar and the chapters pass beneath it.
+     - **Stage:** six everyday pieces of work as cream cards. Step 1: scattered, tilted, flagged red, the order with its duplicate behind it. Step 2: they settle into rows inside one glass window, each flag turning to what happened instead. Step 3: the window says Running and the kinds of business it runs for come in beneath.
+     - **Steps:** `StorySteps` sets `data-step` as each chapter crosses a reading line, a little below the middle on a wide screen and under the docked stage on a phone. The default is the last step, so without script the finished system shows. The pieces travel on `--ease-settle`, 45ms apart, and the flags change once they've landed. This is the page's one authored moment.
+     - **Statement:** set large (up to 76px), its first half in slate and its second in cream. A photo, if one is added, sits wide beneath it.
+  4. **Sand:** the team, in the team-02 component (`components/ui/team-02.tsx`, with the shadcn `badge.tsx`), added at the user's request with its own styling kept.
+     - **Layout:** a centred heading, three across from 1024px (two even rows of six), two from 640px, one on phones. Each card is a frame 320px tall (384px from 1024px) with the name (20px) and role beneath. No card chrome, no rounding.
+     - **Tokens:** the band re-points `--foreground`, `--muted-foreground` and `--background` to navy, deep slate and cream, and adds band spacing around the component's own.
+     - **Placeholders:** until a headshot is set, the frame is a lit navy studio backdrop with the initials and "Photo coming soon".
+     - **Links:** a 50% shade covers the frame on hover and on keyboard focus. Its round cream buttons exist only for real links; on touch screens they show without the shade.
+     - **Badge:** the component's "Team" badge is off (`team.badge` unset), because no labels go above headings.
+     - **Entrance:** the heading drops 40px and the cards rise 40px over 0.8s, 0.1s apart, once. This runs on framer-motion, which the site already ships for the app window, under `MotionConfig reducedMotion="user"`. A `<noscript>` style shows them without script.
+  5. **Navy:** the close (`components/site/page-close.tsx`).
+- **Reduced motion:**
+  - Nothing draws, drops, racks or rises; every scene is in its final state.
+  - The story still steps, without the travel.
+  - The live dots don't ping, and the Support line's light doesn't travel.
+
+### Blog (/blog, /blog/[slug])
+Copy is in `content/blog.ts`, and each article is a file in `content/posts/` written in light markdown (`lib/markdown.ts`). Styles are in `styles/editorial.css` ("blog"). Placeholder articles are tagged and `noindex`, and so is the listing while every article is one.
+- **Listing:**
+  - **Navy:** the title and the topic filter, a strip of navy glass like the menu bar with the chosen topic on its frosted capsule. The capsule glides on the settle spring. On phones the strip scrolls sideways.
+  - **Topics:** filtering rewrites `?category=` in place, with no navigation and no page sheet.
+  - **Cream:** the featured article as a wide card (All only), then the grid: three columns from 1024px, two from 640px.
+  - **Cards:** paper cards whose covers are navy islands. Until a real cover is set, the cover is a hairline diagram of the topic with one light-blue path.
+- **Article:**
+  - **Navy header:** the back pill, the topic badge (linking to the filtered list), the title, the excerpt as the lede and the byline. The cover's bezel straddles the navy/cream edge.
+  - **Body on cream:** a 46rem column shared with the header, with each block held to a 42rem measure. Slate text at 17px on 1.75 leading, light-blue list marks, numbered steps on navy discs, callouts on paper and pull quotes between hairlines.
+  - **Closing card:** an `.eng` navy island with the one filled action.
+  - **Keep reading:** three related articles on sand.
+  - **Status:** an address that isn't an article returns a real 404 (`ensureStatic = "navigation"`).
+
 ### The close (home 07, and /services and /pricing)
 The enquiry form, and under it the other way in: an engineering-strip card, "Rather talk it through?", whose glass "Book a call" goes to the calendar on /contact.
 - **Marquee:** a tilted marquee of the services runs across the top. It pauses under the pointer and is hidden from screen readers.
@@ -373,7 +418,7 @@ The InkOrbit sculpture: a fixed-size point cloud (2,800 core points and 16,000 g
 - **Do** keep danger and success to small marks and fading 1px rules beside text.
 
 ### Don't:
-- **Don't** add an animation library; the orb controller is plain DOM and the reveals are CSS.
+- **Don't** add an animation library; the orb controller is plain DOM and the reveals are CSS. framer-motion is already a dependency (the app window and the team-02 component use it); reach for it only where a component brings it.
 - **Don't** put eyebrow or kicker labels over headings, numbered or otherwise; the numbered spine is a navigation rail, not a heading ornament.
 - **Don't** reuse the technical grid outside the hero stage; it is pinned by the brief to the orb.
 - **Don't** invent colours outside the brand palette and its named mixes, or edit `tokens.css` values in place.

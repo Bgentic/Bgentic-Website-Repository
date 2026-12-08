@@ -49,7 +49,7 @@ The brief: a sharp, simple new bgentic.io on the new branding.
    - Logos to use: `public/brand/bgentic-{logo,icon}-on-{light,dark}.svg` and the favicons.
 5. **Business facts:**
    - Bgentic Pty Ltd, ACN 699 335 754, ABN 27 699 335 754.
-   - hello@bgentic.io, Sydney NSW.
+   - info@bgentic.io, Sydney NSW.
    - No phone number or street address is on file.
 6. Deal Desk proposals link to `bgentic.io/terms`, so it must stay live.
 7. **Stack: Next.js App Router, statically rendered (the brief's "fast static stack"), + TypeScript + Tailwind v4
@@ -264,7 +264,7 @@ One canvas sits in a sticky layer across 00–02.
 
 **Footer:**
 - The six services, Clients, Pricing, Contact, Login, Terms, Privacy.
-- "Bgentic Pty Ltd · ACN 699 335 754 · ABN 27 699 335 754" and hello@bgentic.io.
+- "Bgentic Pty Ltd · ACN 699 335 754 · ABN 27 699 335 754" and info@bgentic.io.
 
 | URL | Page | Notes |
 |---|---|---|
@@ -305,7 +305,7 @@ One canvas sits in a sticky layer across 00–02.
 | 04 | How we work [surface] | Consultancy process plus the people | Map, Design, Build, Launch, Support, and a short "who we are": a Sydney team of consultants and software engineers |
 | 05 | Clients [light] | Real businesses we run systems for | NPP Traffic Solutions, Sydney Pink Slips, We Are Art, Sventy8 Events. Blurb, what we run for them, link. No quotes |
 | 06 | Pricing [light] | Clear, unchanged prices | The three plans exactly as now; trial, GST and no-lock-in notes; link to `/pricing` (the trial action lives here) |
-| 07 | Contact [navy] | One next step | The simple form, "We reply within one business day", hello@bgentic.io, and a Login link |
+| 07 | Contact [navy] | One next step | The simple form, "We reply within one business day", info@bgentic.io, and a Login link |
 
 ## 8. Service pages and their demos
 
@@ -338,7 +338,7 @@ Every service page uses the same template:
   - CTAs → `/onboarding`.
 - **Contact:**
   - Form fields: name, email, which service (optional), message.
-  - The reply promise, hello@bgentic.io, Login, and the legal identifiers.
+  - The reply promise, info@bgentic.io, Login, and the legal identifiers.
   - A calendar link only if you give me one.
 - **404:** links to Services, Clients and Contact.
 

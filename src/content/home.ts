@@ -2,6 +2,13 @@
 // Rules (PRODUCT.md): consultancy first, nothing invented, no testimonials or metrics, the CRM vendor is never named.
 import type { DeskEvent } from "@/components/ui/live-desk"
 
+// The home page in search results and link previews (app/page.tsx). The description is also the site's default
+// (app/layout.tsx), for any page without its own.
+export const homeMeta = {
+  title: "Bgentic · AI Automation, CRM & Websites in Sydney",
+  description:
+    "Bgentic is an AI consultancy in Sydney. We build and run the automations, CRM, websites, online stores and SEO that give your business its hours back.",
+}
 
 export const hero = {
   // The original bgentic.io hero, restored word for word at the user's request (2026-11-02). The eyebrow keeps the
@@ -156,6 +163,12 @@ export const clientsIntro = {
   intro: "Four different trades, one thing in common: the admin runs itself now.",
 }
 
+// "From the blog": the three newest articles, just before the close (components/home/from-the-blog.tsx)
+export const fromTheBlog = {
+  title: "From the blog",
+  action: "See all posts",
+}
+
 export const contact = {
   title: "Tell us where the time goes.",
   intro:
@@ -167,6 +180,8 @@ export const contact = {
     text: "Pick a time for a 30-minute discovery call on our calendar.",
     action: "Book a call",
   },
+  // home only, under the email address: the people behind it
+  founders: { label: "Meet the founders", href: "/about" },
   // what happens after a visitor sends the form, in order
   next: [
     "Tell us how enquiries, jobs and orders move through your business today.",

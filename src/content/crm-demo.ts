@@ -4,6 +4,8 @@
 // numbers are from the range ACMA sets aside for fiction (0491 570 xxx). No ratings or review text: the site shows
 // none.
 
+import { CONTACT_EMAIL } from "@/content/site"
+
 export type Tone = "blue" | "green" | "amber" | "red" | "violet" | "grey"
 
 export const crmDemo = {
@@ -294,7 +296,7 @@ export const crmDemo = {
   settings: {
     profile: [
       { label: "Business name", value: "Bgentic" },
-      { label: "Business email", value: "hello@bgentic.io" },
+      { label: "Business email", value: CONTACT_EMAIL },
       { label: "Location", value: "Carlingford, NSW" },
       { label: "Time zone", value: "Australia/Sydney" },
     ],

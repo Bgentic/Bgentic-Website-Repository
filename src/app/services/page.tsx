@@ -5,17 +5,21 @@ import { ContactSection } from "@/components/home/contact-section"
 import { ConnectedShowcase, type ShowcaseItem } from "@/components/services/connected-showcase"
 import { ServicePath } from "@/components/services/service-path"
 import { Showreel } from "@/components/services/showreel"
+import { JsonLd } from "@/components/seo/json-ld"
 import { Faq } from "@/components/site/faq"
 import { SectionHeader } from "@/components/site/section-header"
 import { buttonVariants } from "@/components/ui/button-variants"
 import { servicesPage } from "@/content/pages"
 import { serviceBySlug } from "@/content/services"
+import { breadcrumbSchema } from "@/lib/schema"
+import { buildMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = buildMetadata({
+  title: "Services: AI Automation, CRM, Websites & SEO · Bgentic",
   description:
     "AI consultancy, automations, CRM, websites, ecommerce and SEO marketing, built for your business and kept running by our team in Sydney.",
-}
+  path: "/services",
+})
 
 // The one services page (the per-service pages are folded into it), in the home page's bands: the promise and the
 // showreel (navy); the four services in the connected showcase (sand); how all six fit together, where consultancy
@@ -30,6 +34,7 @@ export default function ServicesPage() {
   const { faq, showcase: copy } = servicesPage
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services" }])} />
       <section className="hero services-hero" aria-labelledby="services-page-title">
         <div className="container-b">
           <div className="mx-auto max-w-[52rem] text-center">

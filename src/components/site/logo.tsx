@@ -22,3 +22,14 @@ export function BgenticLogo(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+
+/** The B on its own (the logo suite's mark): white with the light blue foot. For small places the wordmark won't fit,
+    such as the byline on an article written by the team. */
+export function BgenticMark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="9.5 9.5 19.8 27.6" fill="none" aria-hidden="true" focusable="false" {...props}>
+      <path fill={INK} d="M24.45,19.99c.75-1.07,1.2-2.36,1.2-3.77,0-3.6-2.9-6.51-6.49-6.55h0s-7.45,0-7.45,0c-1.13,0-2.04.91-2.04,2.04v16.19l8.99,9.05h.5s.51,0,.51,0c4.87,0,9.06-3.72,9.33-8.58.2-3.58-1.69-6.74-4.55-8.39Z" />
+      <path fill={BLUE} d="M16.74,27.9h-7.07s8.99,9.05,8.99,9.05v-7.14c0-1.06-.86-1.92-1.92-1.92Z" />
+    </svg>
+  )
+}

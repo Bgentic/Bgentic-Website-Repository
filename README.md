@@ -42,4 +42,4 @@ npm run lint
   - Sections fade in once, where the browser supports scroll-driven animation, and are always visible otherwise.
 - **Hero desk:** it pauses on hover and focus, pauses itself off screen, has a visible pause button, and shows the
   whole day as a still list under reduced motion.
-- **Contact form:** until the CRM webhook is wired, it opens a pre-written email to hello@bgentic.io.
+- **Contact form:** until the CRM webhook is wired, it opens a pre-written email to info@bgentic.io.

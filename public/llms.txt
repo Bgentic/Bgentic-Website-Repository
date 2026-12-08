@@ -1,0 +1,36 @@
+# Bgentic
+
+> Bgentic is a Sydney AI consultancy (BGENTIC PTY LTD) that sets up and runs the systems small businesses run on: websites built to rank on Google and in AI search, one CRM for every customer and conversation, automations, online bookings, business phone, and Google Business Profile, SEO and AEO.
+
+## Key facts
+
+1. Business: Bgentic, Sydney NSW, serving businesses across Australia
+2. Founders: Bayan Jahani (mechanical services, owner of Sydney Pink Slips) and John Matouk (building and construction; large-scale developments with TOGA, now runs Leaf Build)
+3. Founded: June 2026
+4. Contact: info@bgentic.io, +61 485 080 943, https://www.bgentic.io/contact
+5. ABN: 27 699 335 754
+
+## Services
+
+- Websites that bring in enquiries and bookings, built for Google and AI search
+- All-in-one CRM: shared inbox for calls, SMS, email and web forms, quotes, invoices, Stripe payments, Xero sync
+- Automations: missed-call text-back, booking reminders, quote and payment follow-ups, review requests
+- Online booking calendars
+- Business phone numbers with call recording and missed-call text-back
+- Google Business Profile set-up, SEO and AEO (answer engine optimisation)
+
+## Clients
+
+Sydney Pink Slips, NPP Traffic Solutions, We Are Art, Sventy8 Events
+
+## Pages
+
+- [Services](https://www.bgentic.io/services)
+- [Pricing](https://www.bgentic.io/pricing)
+- [Clients](https://www.bgentic.io/clients)
+- [About and founders](https://www.bgentic.io/about)
+- [Blog](https://www.bgentic.io/blog)
+- [AI automation for mechanics and tradies](https://www.bgentic.io/blog/ai-automation-for-mechanics-and-tradies)
+- [What is AEO?](https://www.bgentic.io/blog/what-is-aeo)
+- [Small business CRM in Australia](https://www.bgentic.io/blog/small-business-crm-australia)
+- [Contact](https://www.bgentic.io/contact)

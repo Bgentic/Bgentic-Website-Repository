@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next"
 import { Geist, Inter } from "next/font/google"
+import { JsonLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { CinematicFooter } from "@/components/ui/motion-footer"
+import { homeMeta } from "@/content/home"
+import { getPublishedPosts } from "@/lib/blog"
+import { organizationSchema } from "@/lib/schema"
+import { SITE_NAME, SITE_URL } from "@/lib/site"
 import "./globals.css"
 
 // Inter carries the text, as on the Deal Desk and the proposals. Geist sets the display: a lighter, more engineered
@@ -18,13 +23,23 @@ const geist = Geist({
   display: "swap",
 })
 
+// The site's defaults. Relative URLs (canonicals, og:url, og:image) resolve against the www address. A page that sets
+// its own openGraph, robots or twitter replaces these whole, so every page builds its full set with lib/seo.ts.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bgentic · AI built systems, managed",
+    default: homeMeta.title,
     template: "%s · Bgentic",
   },
-  description:
-    "Bgentic is an AI consultancy in Sydney. We build and run the automations, CRM, websites, online stores and SEO that give your business its hours back.",
+  description: homeMeta.description,
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_AU",
+    images: [{ url: "/og-default.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -47,6 +62,10 @@ export const viewport: Viewport = {
 // (globals.css); data-scroll-behavior="smooth" has Next.js set that aside while it moves to another page, so the new
 // page starts at its top at once, behind the transition.
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // the footer's "From the blog": the three newest published articles, by their breadcrumb labels
+  const footerPosts = getPublishedPosts()
+    .slice(0, 3)
+    .map((p) => ({ label: p.breadcrumbLabel, href: `/blog/${p.slug}` }))
   return (
     <html
       lang="en-AU"
@@ -61,7 +80,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader />
         <main id="main">{children}</main>
-        <CinematicFooter />
+        <CinematicFooter posts={footerPosts} />
+        {/* the business, once on every page (lib/schema.ts) */}
+        <JsonLd data={organizationSchema} />
       </body>
     </html>
   )

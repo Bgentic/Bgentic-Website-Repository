@@ -44,8 +44,8 @@ function parse(body: string): Section[] {
   return sections
 }
 
-const PHONES: Record<string, string> = { "0422 246 085": "tel:+61422246085", "1300 363 992": "tel:1300363992" }
-const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(0422 246 085|1300 363 992)/g
+const PHONES: Record<string, string> = { "0485 080 943": "tel:+61485080943", "1300 363 992": "tel:1300363992" }
+const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(0485 080 943|1300 363 992)/g
 
 function DocLink({ href, children }: { href: string; children: React.ReactNode }) {
   if (href.startsWith("/") || href.startsWith("#")) return <Link href={href}>{children}</Link>

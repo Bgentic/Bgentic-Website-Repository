@@ -1,14 +1,18 @@
 import type { Metadata } from "next"
 import { ContactSection } from "@/components/home/contact-section"
 import { PlanCard } from "@/components/pricing/plan-card"
+import { JsonLd } from "@/components/seo/json-ld"
 import { Faq } from "@/components/site/faq"
 import { PRICING_FAQ } from "@/content/pricing"
+import { breadcrumbSchema } from "@/lib/schema"
+import { buildMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Pricing",
+export const metadata: Metadata = buildMetadata({
+  title: "Pricing: One Plan for CRM, Website & Automation · Bgentic",
   description:
     "One plan with every tool your business runs on, set up and supported by our team in Sydney. Contact us for a quote.",
-}
+  path: "/pricing",
+})
 
 // /pricing (2026-11-23): one plan, quoted. The plan opens the page on navy, then the questions on cream, then the
 // close. No prices, user limits or AI credits anywhere (content/pricing.ts). The three priced plans this page used
@@ -16,6 +20,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing" }])} />
       <section className="plan-hero" aria-labelledby="plan-title">
         <div className="container-b">
           <PlanCard />
