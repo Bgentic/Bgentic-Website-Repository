@@ -1,0 +1,1275 @@
+/* Editorial: the navy opening every editorial page shares (/about, /blog and /blog/<slug>), then /blog and
+   /blog/<slug>; /about's own sections are in styles/about.css, which only /about loads. Built from the materials the
+   rest of the site already uses (depth.css): the navy opening with one faint light from the top left, paper sheets lit
+   from above on the cream and sand bands, the plan's navy glass, the step nodes and their rail, and the menu bar's
+   frosted capsule. Colours are the brand palette and its named mixes (DESIGN.md); light blue is a mark, a state or the
+   one filled action, never text on paper. Imported after depth.css (globals.css), so where a rule here meets one
+   there, this one is the refinement. */
+
+/* the navy grain, at the strength it has on the navy bands, for navy islands set into paper (the covers) */
+:root {
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .client-chip,
+  .filter-track,
+  .filter-pill,
+  .filter-cap,
+  .post-card,
+  .cover,
+  .blog-empty,
+  .prose-callout,
+  .article-cover-frame,
+  .toc-fold,
+  .article-author {
+    corner-shape: squircle;
+  }
+
+  /* ------------------------------------------------------------- the navy opening */
+  /* Every editorial page opens on navy under the floating menu bar: one faint light from the top left, a deeper
+     navy glow at the foot on the right, and the edges falling into shadow (the plan's opening, a little taller). */
+  .ed-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: calc(var(--header-h) + clamp(3.5rem, 7vw, 6rem)) clamp(4rem, 8vw, 7rem);
+    background:
+      radial-gradient(54rem 34rem at 16% 0%, rgb(59 130 246 / 0.075), transparent 70%),
+      radial-gradient(64rem 40rem at 86% 100%, rgb(21 44 85 / 0.22), transparent 70%),
+      radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.42) 100%),
+      var(--b-ground);
+  }
+
+  /* ------------------------------------------------------------- breadcrumbs */
+  /* Home › Blog › the page, small and quiet at the top of the navy opening: the links in the body colour, the page
+     itself in ink (components/site/breadcrumbs.tsx). A long last crumb wraps rather than widening the page. */
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--b-body);
+  }
+  .crumbs li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .crumbs a {
+    color: var(--b-body);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition:
+      color 160ms var(--ease-out),
+      text-decoration-color 160ms var(--ease-out);
+  }
+  .crumbs a:hover {
+    color: var(--b-ink);
+    text-decoration-color: currentColor;
+  }
+  .crumbs [aria-current="page"] {
+    font-weight: 500;
+    color: var(--b-ink);
+  }
+  .crumbs-sep {
+    color: var(--b-slate);
+  }
+
+  /* ------------------------------------------------------------- avatar */
+  /* a person's initials in white on the lit navy disc (or their photo), sized by --avatar (components/site/avatar.tsx) */
+  .avatar {
+    --avatar: 2.5rem;
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--avatar);
+    height: var(--avatar);
+    overflow: hidden;
+    border-radius: 50%;
+    font-size: calc(var(--avatar) * 0.34);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #fbf7f3;
+    background:
+      var(--grain-dark),
+      radial-gradient(circle at 35% 30%, rgb(59 130 246 / 0.32), transparent 70%),
+      linear-gradient(180deg, #1d2a40, #090e1a);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .avatar-mark {
+    height: 45%;
+    width: auto;
+    aspect-ratio: 19.8 / 27.6;
+  }
+
+  /* ------------------------------------------------------------- the close */
+  .page-close-inner {
+    max-width: 48rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Once /about's, no longer used there. The home page's service chips (components/home/clients-showcase.tsx) carry
+     the same class name, and since this sheet loads on every page these two rules reach them: kept as they were, so
+     the home page doesn't change. */
+  .client-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 0.625rem 0.625rem 1rem;
+    border-radius: 22px;
+    background: var(--grain), var(--paper);
+    box-shadow: var(--paper-edge), var(--paper-shadow);
+    transition:
+      box-shadow 240ms var(--ease-out),
+      translate 240ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .client-chip:hover {
+      translate: 0 -3px;
+      box-shadow:
+        var(--paper-edge),
+        0 1px 2px rgb(6 11 23 / 0.1),
+        0 32px 60px -28px rgb(6 11 23 / 0.42),
+        0 24px 60px -34px rgb(59 130 246 / 0.28);
+    }
+  }
+
+  /* ============================================================= blog */
+
+  .blog-hero {
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+  .blog-hero .blog-title {
+    margin-top: 1.75rem;
+    max-width: 24ch;
+    font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.625rem);
+  }
+  /* the filter: the topics on a strip of navy glass, like the menu bar, with the chosen one on its frosted capsule.
+     On a narrow screen the strip scrolls sideways under the page's margins rather than wrapping. */
+  .filter {
+    margin-top: 2.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.5rem var(--gutter) 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .filter::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-track {
+    position: relative;
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.3125rem;
+    border-radius: 18px;
+    background:
+      var(--grain),
+      linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.02)),
+      rgb(12 16 28 / 0.55);
+    box-shadow:
+      var(--edge),
+      0 1px 1px rgb(0 0 0 / 0.35),
+      0 14px 30px -16px rgb(0 0 0 / 0.75);
+  }
+  .filter-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: 13px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.006em;
+    white-space: nowrap;
+    color: var(--b-body);
+    cursor: pointer;
+    transition:
+      color 200ms var(--ease-out),
+      background-color 200ms var(--ease-out),
+      scale 160ms var(--ease-out);
+  }
+  .filter-pill[aria-pressed="true"] {
+    color: var(--b-ink);
+  }
+  .filter-pill:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .filter-pill:hover {
+      color: var(--b-ink);
+    }
+    .filter-pill:not([aria-pressed="true"]):hover {
+      background-color: rgb(255 255 255 / 0.04);
+    }
+  }
+  .filter-count {
+    font-size: 0.75rem;
+    font-weight: 550;
+    color: var(--b-slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .filter-pill[aria-pressed="true"] .filter-count {
+    color: var(--b-body);
+  }
+  /* the capsule: placed still, then gliding on the settle spring from topic to topic */
+  .filter-cap,
+  .filter-track:not(:has(> .filter-cap[data-on])) .filter-pill[aria-pressed="true"] {
+    border-radius: 13px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.06));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      inset 0 0 0 1px rgb(255 255 255 / 0.05),
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 6px 14px -8px rgb(0 0 0 / 0.6);
+  }
+  .filter-cap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 360ms var(--ease-settle),
+      width 360ms var(--ease-settle),
+      opacity 200ms var(--ease-out);
+  }
+  .filter-cap[data-on] {
+    opacity: 1;
+  }
+  .filter-cap[data-instant] {
+    transition: none;
+  }
+
+  /* the list, on cream */
+  /* .section sets the band's padding later in the cascade, so these name both classes */
+  .section.blog-list {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+  }
+  /* on phones the header gives a little back, so the first viewport reaches the featured article's title */
+  @media (max-width: 639px) {
+    .blog-hero {
+      padding-bottom: 2.25rem;
+    }
+    .blog-hero .filter {
+      margin-top: 2.25rem;
+    }
+    .section.blog-list {
+      padding-top: 2.5rem;
+    }
+  }
+  .blog-grid-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.125rem;
+    border-bottom: 1px solid var(--b-line);
+  }
+  .blog-grid-head[data-after-featured] {
+    margin-top: clamp(4rem, 8vw, 6rem);
+  }
+  .blog-grid-head[hidden] {
+    display: none;
+  }
+  .blog-grid-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    font-weight: 560;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--b-ink);
+  }
+  .blog-count {
+    font-size: 0.875rem;
+    color: var(--b-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .post-grid > li {
+    display: flex;
+  }
+  @media (min-width: 640px) {
+    .post-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .post-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+  /* after a change of topic the cards rise in, a beat apart, out of a slight blur */
+  @media (prefers-reduced-motion: no-preference) {
+    .post-grid[data-animate] > li {
+      animation: card-in 520ms var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+  }
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      filter: blur(5px);
+    }
+  }
+  .blog-empty {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: clamp(3rem, 8vw, 5rem) 1.5rem;
+    border-radius: 24px;
+    border: 1px dashed rgb(6 11 23 / 0.18);
+    text-align: center;
+  }
+  .blog-empty p {
+    max-width: 36ch;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--b-body);
+  }
+
+  /* ------------------------------------------------------------- blog: cards */
+  /* cream paper with the cover set into the top as a navy island; the whole card is the title's link */
+  .post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 24px;
+    background: var(--grain), var(--paper);
+    box-shadow: var(--paper-edge), var(--paper-shadow);
+    transition:
+      box-shadow 260ms var(--ease-out),
+      translate 260ms var(--ease-out);
+  }
+  .post-card .cover {
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+  }
+  .post-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 0.875rem 0.875rem;
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-title {
+    margin-top: 0.875rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--b-ink);
+    text-wrap: balance;
+  }
+  .post-link {
+    color: inherit;
+    outline: none;
+  }
+  .post-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .post-card:has(.post-link:focus-visible) {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+  }
+  .post-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--b-body);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--b-slate);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .post-card:hover {
+      translate: 0 -3px;
+      box-shadow:
+        var(--paper-edge),
+        0 1px 2px rgb(6 11 23 / 0.1),
+        0 32px 60px -28px rgb(6 11 23 / 0.42),
+        0 24px 60px -34px rgb(59 130 246 / 0.28);
+    }
+    .post-card:hover :is(.cover-art, .cover-img) {
+      scale: 1.025;
+    }
+    .post-card:hover .post-go svg {
+      transform: translateX(3px);
+    }
+  }
+
+  /* the featured article: one wide sheet, the cover on the left from 1024px */
+  .post-featured .post-title {
+    margin-top: 1.125rem;
+    font-size: clamp(1.625rem, 1.15rem + 1.5vw, 2.375rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .post-featured .post-excerpt {
+    display: block;
+    max-width: 46ch;
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+  }
+  .post-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+  .post-foot .post-meta {
+    padding-top: 0;
+  }
+  .post-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    color: var(--b-ink);
+  }
+  .post-go svg {
+    width: 1rem;
+    height: 1rem;
+    color: #3b82f6;
+    transition: transform 280ms var(--ease-spring);
+  }
+  /* "Featured": navy on cream, the brand pairing */
+  .featured-mark {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding-inline: 0.625rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    color: #fbf7f3;
+    background: #060b17;
+  }
+  @media (min-width: 1024px) {
+    .post-featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+    .post-featured .cover {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 25rem;
+    }
+    .post-featured .post-body {
+      justify-content: center;
+      padding: 2.5rem 2.25rem 2rem 2.75rem;
+    }
+    .post-featured .post-foot {
+      margin-top: 0;
+    }
+  }
+
+  /* topic badge: navy text on a faint blue well with a light-blue mark; on navy, cream on a deeper well */
+  .badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    height: 1.5rem;
+    padding-inline: 0.5625rem 0.6875rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 550;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    color: var(--b-ink);
+    background: rgb(59 130 246 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(59 130 246 / 0.22);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .badge-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: #3b82f6;
+    box-shadow: 0 0 0 2.5px rgb(59 130 246 / 0.2);
+  }
+  .ed-hero .badge {
+    background: rgb(59 130 246 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(59 130 246 / 0.34);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .badge-link:hover {
+      background: rgb(59 130 246 / 0.24);
+    }
+  }
+
+  /* ------------------------------------------------------------- blog: covers */
+  /* a navy island: grain, a light from one corner (each topic's from its own side) and a lit 1px edge, over the
+     topic's diagram in hairlines with its one live path in light blue */
+  .cover {
+    --lx: 12%;
+    --ly: 0%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+      var(--grain-dark),
+      radial-gradient(70% 95% at var(--lx) var(--ly), rgb(59 130 246 / 0.2), transparent 62%),
+      radial-gradient(60% 80% at 100% 100%, rgb(21 44 85 / 0.6), transparent 70%),
+      linear-gradient(180deg, #111621, #070c18);
+  }
+  .cover[data-topic="crm"] {
+    --lx: 88%;
+    --ly: 0%;
+  }
+  .cover[data-topic="ai-agents"] {
+    --lx: 20%;
+    --ly: 100%;
+  }
+  .cover[data-topic="websites"] {
+    --lx: 70%;
+    --ly: 0%;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.07),
+      inset 0 1px 0 rgb(255 255 255 / 0.1);
+  }
+  .cover-art {
+    position: absolute;
+    inset: 6% 5%;
+    width: 90%;
+    height: 88%;
+    transition: scale 700ms var(--ease-out);
+  }
+  /* an article's photo, filling the cover's box whatever its shape (16:10 on cards, taller on the featured card) */
+  .cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 700ms var(--ease-out);
+  }
+  .cover-art * {
+    vector-effect: non-scaling-stroke;
+  }
+  .cv-l {
+    fill: none;
+    stroke: rgb(251 247 243 / 0.22);
+    stroke-width: 1;
+  }
+  .cv-dash {
+    stroke-dasharray: 4 5;
+  }
+  .cv-box {
+    fill: rgb(255 255 255 / 0.035);
+    stroke: rgb(251 247 243 / 0.2);
+    stroke-width: 1;
+  }
+  .cv-bar {
+    fill: rgb(251 247 243 / 0.22);
+  }
+  .cv-bar-dim {
+    fill: rgb(251 247 243 / 0.1);
+  }
+  .cv-a {
+    fill: none;
+    stroke: #3b82f6;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cv-a-fill {
+    fill: #3b82f6;
+  }
+  .cv-a-box {
+    fill: rgb(59 130 246 / 0.1);
+    stroke: rgb(86 146 246 / 0.75);
+    stroke-width: 1;
+  }
+  .cv-on-a {
+    fill: #060b17;
+  }
+  .cv-halo circle {
+    fill: rgb(59 130 246 / 0.07);
+  }
+
+  /* ------------------------------------------------------------- blog: the article */
+  /* The breadcrumbs and the article's header on one navy band; the cover straddles its foot, half on navy and half on
+     the cream page below. The breadcrumbs sit outside the <article>, so the band is a layer of its own: a grid lays it
+     behind the breadcrumbs' row and the header's row (the article's own rows join the grid as a subgrid), so it ends
+     where the header ends, partway down the cover. */
+  .article-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .article-hero-bg {
+    grid-area: 1 / 1 / 3 / 2;
+    padding: 0;
+  }
+  .article-crumbs {
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 1;
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 5vw, 4rem));
+  }
+  .article-top > .article {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+  .article-hero,
+  .article-paper {
+    --overlap: clamp(5rem, 13vw, 11rem);
+  }
+  /* flow-root keeps the cover's negative margin inside the header, so the navy stops partway down the cover */
+  .article-hero {
+    position: relative;
+    z-index: 1;
+    display: flow-root;
+    padding-top: 1.75rem;
+  }
+  /* the topic, then the reading time: "Automation · 5 min read" */
+  .article-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--b-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .article-head {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+  .article-title {
+    margin-top: 1.25rem;
+    max-width: 22ch;
+    font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.625rem);
+    line-height: 1.04;
+  }
+  .article-lede {
+    max-width: 54ch;
+    margin-top: 1.5rem;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem 1rem;
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .byline-name {
+    font-size: 0.9375rem;
+    font-weight: 550;
+    line-height: 1.3;
+    color: var(--b-ink);
+  }
+  .byline-name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.25);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 160ms var(--ease-out);
+  }
+  .byline-name a:hover {
+    text-decoration-color: currentColor;
+  }
+  .byline-role {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--b-slate);
+  }
+  .byline-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-left: auto;
+    font-size: 0.875rem;
+    color: var(--b-body);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 639px) {
+    .byline-facts {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+  /* the cover's frame: a solid navy bezel, so it reads on navy and on cream alike */
+  .article-cover-frame {
+    position: relative;
+    z-index: 2;
+    max-width: 62rem;
+    margin: clamp(3rem, 6vw, 4.5rem) auto calc(-1 * var(--overlap));
+    padding: 0.5rem;
+    border-radius: 28px;
+    background:
+      var(--grain),
+      linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 40%),
+      linear-gradient(180deg, #151a26, #0b101c);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 2px 4px rgb(6 11 23 / 0.35),
+      0 50px 90px -46px rgb(6 11 23 / 0.75),
+      0 30px 90px -60px rgb(59 130 246 / 0.35);
+  }
+  .article-cover-frame .cover {
+    aspect-ratio: 16 / 10;
+    border-radius: 21px;
+  }
+  /* an article's own photo, once it has one: 16:9 at its real size */
+  .article-hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 21px;
+  }
+  @media (min-width: 768px) {
+    .article-cover-frame .cover {
+      aspect-ratio: 2 / 1;
+    }
+  }
+  .article-paper {
+    padding-top: calc(var(--overlap) + clamp(3.5rem, 7vw, 5.5rem));
+    padding-bottom: var(--section-y);
+  }
+
+  /* The column the body keeps, for what sits around it: the short answer and the contents above, the questions and
+     the author below. */
+  .article-col {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+  .article-col > * {
+    max-width: 42rem;
+  }
+  /* the body starts a clear step below the contents */
+  .article-col + .prose {
+    margin-top: clamp(3rem, 6vw, 4rem);
+  }
+
+  /* the body, set for reading, slate on cream at 6.3:1. It shares the header's 46rem column and left edge; each
+     block keeps to a 42rem measure (about 70 characters) inside it. */
+  .prose {
+    max-width: 46rem;
+    margin-inline: auto;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--b-body);
+  }
+  .prose > * {
+    max-width: 42rem;
+  }
+  .prose > * + * {
+    margin-top: 1.375rem;
+  }
+  .prose h2 {
+    margin-top: 3.25rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--b-ink);
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+  .prose h3 {
+    margin-top: 2.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--b-ink);
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .prose > :is(h2, h3) + * {
+    margin-top: 0.875rem;
+  }
+  .prose strong {
+    font-weight: 600;
+    color: var(--b-ink);
+  }
+  .prose em {
+    font-style: italic;
+  }
+  .prose a,
+  .article-faq-answer a {
+    color: var(--b-ink);
+    text-decoration: underline;
+    text-decoration-color: rgb(6 11 23 / 0.3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 160ms var(--ease-out);
+  }
+  .prose a:hover,
+  .article-faq-answer a:hover {
+    text-decoration-color: currentColor;
+  }
+  .prose ul {
+    display: grid;
+    gap: 0.625rem;
+    padding-left: 1.5rem;
+  }
+  .prose ul > li {
+    position: relative;
+  }
+  .prose ul > li::before {
+    content: "";
+    position: absolute;
+    top: 0.74em;
+    left: -1.25rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3b82f6;
+  }
+  .prose ol {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .prose ol > li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.875rem;
+    align-items: start;
+  }
+  /* numbered steps: the How we work step node, small */
+  .prose-step {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: 0.125rem;
+    border-radius: 50%;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #fbf7f3;
+    font-variant-numeric: tabular-nums;
+    background:
+      radial-gradient(circle at 35% 30%, rgb(59 130 246 / 0.4), transparent 70%),
+      linear-gradient(180deg, #161a25, #060b17);
+    box-shadow:
+      inset 0 0 0 1px rgb(59 130 246 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.16);
+  }
+  /* a pull quote: between two hairlines, the light-blue mark above it, set in the display face */
+  .prose .prose-quote {
+    margin-block: 3rem;
+    padding-block: 2rem;
+    border-block: 1px solid var(--b-line);
+  }
+  .prose-quote-mark {
+    width: 1.625rem;
+    height: 1.625rem;
+    color: #3b82f6;
+  }
+  .prose-quote blockquote p {
+    margin-top: 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+    font-weight: 560;
+    line-height: 1.3;
+    letter-spacing: -0.022em;
+    color: var(--b-ink);
+    text-wrap: balance;
+  }
+  .prose-quote figcaption {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--b-slate);
+  }
+  /* a callout: a sheet of paper lifted off the page, its icon in a lit tile (also "The short answer") */
+  :is(.prose, .article-col) .prose-callout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    margin-block: 2.25rem;
+    padding: 1.25rem 1.5rem 1.375rem 1.25rem;
+    border-radius: 18px;
+    background:
+      var(--grain),
+      radial-gradient(22rem 10rem at 0% 0%, rgb(59 130 246 / 0.07), transparent 70%),
+      var(--paper);
+    box-shadow: var(--paper-edge), var(--paper-shadow);
+  }
+  .prose-callout-title {
+    padding-top: 0.4375rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--b-ink);
+  }
+  .prose-callout-text {
+    margin-top: 0.375rem;
+    font-size: 0.96875rem;
+    line-height: 1.65;
+  }
+  /* A table: the header cells semibold in the muted text over a rule in the page's ink, rows parted by hairlines,
+     every cell top-aligned. The wrapper scrolls sideways on a narrow screen (the table keeps a readable width rather
+     than squeezing), so it never widens the page; it's a focusable region, with a ring when a keyboard reaches it. */
+  .prose-table {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: 4px;
+  }
+  .prose-table:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 4px;
+  }
+  .prose-table table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  .prose-table thead :is(th, td) {
+    padding: 0 1rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 600;
+    color: var(--b-slate);
+    border-bottom: 2px solid var(--b-ink);
+  }
+  .prose-table tbody :is(th, td) {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--b-line);
+  }
+  /* a row's label, when the first column holds them */
+  .prose-table tbody th {
+    font-weight: 600;
+    color: var(--b-ink);
+  }
+  .prose-table tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  .prose-table :is(th, td):first-child {
+    padding-left: 0;
+  }
+  .prose-table :is(th, td):last-child {
+    padding-right: 0;
+  }
+  @media (max-width: 639px) {
+    .prose-table table {
+      font-size: 0.9375rem;
+    }
+  }
+  .prose hr {
+    width: 4rem;
+    height: 1px;
+    margin-block: 3rem;
+    border: 0;
+    background: rgb(6 11 23 / 0.18);
+  }
+
+  /* the closing card: the engineering strip's navy island, the one filled action in it */
+  .article-cta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    max-width: 46rem;
+    margin: clamp(4rem, 8vw, 5.5rem) auto 0;
+    padding: 1.625rem 1.75rem 1.75rem;
+  }
+  .article-cta-actions {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+  .article-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    color: var(--b-ink);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 160ms var(--ease-out);
+  }
+  .article-cta-link svg {
+    width: 1rem;
+    height: 1rem;
+    color: #3b82f6;
+  }
+  .article-cta-link:hover {
+    text-decoration-color: currentColor;
+  }
+  @media (max-width: 639px) {
+    .article-cta {
+      display: flex;
+      padding: 1.375rem 1.25rem 1.25rem;
+    }
+    .article-cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .article-cta-actions > a:first-child {
+      width: 100%;
+    }
+    .article-cta-link {
+      justify-content: center;
+    }
+  }
+
+  /* the closing card's one line sits level with its tile */
+  .article-cta-title {
+    padding-top: 0.5rem;
+  }
+
+  /* ------------------------------------------------------------- blog: the short answer and the contents */
+  .article-col .article-answer {
+    margin-block: 0;
+  }
+  .toc {
+    margin-top: 2.5rem;
+  }
+  .toc-label,
+  .toc-summary {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--b-ink);
+  }
+  .toc-list {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--b-line);
+    font-size: 0.96875rem;
+    line-height: 1.45;
+  }
+  .toc-list a {
+    color: var(--b-body);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition:
+      color 160ms var(--ease-out),
+      text-decoration-color 160ms var(--ease-out);
+  }
+  .toc-list a:hover {
+    color: var(--b-ink);
+    text-decoration-color: currentColor;
+  }
+  /* on a phone, folded away under "Contents" on a sheet of paper */
+  .toc-fold {
+    border-radius: 16px;
+    background: var(--grain), var(--paper);
+    box-shadow: var(--paper-edge), var(--paper-shadow);
+  }
+  .toc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 1.125rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .toc-summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc-chevron {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--b-slate);
+    transition: rotate 220ms var(--ease-out);
+  }
+  .toc-fold[open] .toc-chevron {
+    rotate: 180deg;
+  }
+  .toc-fold .toc-list {
+    margin: 0 1.125rem 1.125rem;
+  }
+
+  /* ------------------------------------------------------------- blog: questions */
+  .article-faq {
+    margin-top: clamp(4rem, 8vw, 5.5rem);
+  }
+  .article-faq-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--b-ink);
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .article-faq-list {
+    margin-top: 1.5rem;
+  }
+  .article-faq-answer {
+    max-width: 64ch;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--b-body);
+  }
+
+  /* ------------------------------------------------------------- blog: the author */
+  .article-author {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1.125rem;
+    margin-top: 3rem;
+    padding: 1.5rem 1.5rem 1.375rem;
+    border-radius: 20px;
+    background: var(--grain), var(--paper);
+    box-shadow: var(--paper-edge), var(--paper-shadow);
+  }
+  .article-author-name {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--b-ink);
+  }
+  .article-author-role {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    color: var(--b-slate);
+  }
+  .article-author-bio {
+    margin-top: 0.75rem;
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--b-body);
+  }
+  .article-author-more {
+    margin-top: 0.875rem;
+    justify-content: flex-start;
+  }
+  /* small phones: the avatar above the words, so the bio and the link get the card's full width */
+  @media (max-width: 479px) {
+    .article-author {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1.25rem 1.25rem 1.125rem;
+    }
+  }
+
+  /* keep reading, on sand */
+  .more-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  /* ------------------------------------------------------------- reduced motion, transparency, forced colours */
+  @media (prefers-reduced-motion: reduce) {
+    .filter-cap,
+    .filter-pill,
+    .post-card,
+    .cover-art,
+    .cover-img,
+    .post-go svg,
+    .toc-chevron {
+      transition-duration: 0ms;
+    }
+    .post-card,
+    .client-chip {
+      translate: none !important;
+    }
+    .filter-pill:active {
+      scale: none;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .filter-track {
+      background: var(--b-surface);
+    }
+  }
+  @media (forced-colors: active) {
+    .badge,
+    .featured-mark,
+    .client-chip {
+      border: 1px solid CanvasText;
+    }
+    .filter-pill[aria-pressed="true"] {
+      outline: 2px solid Highlight;
+    }
+  }
+}

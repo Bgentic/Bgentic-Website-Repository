@@ -1,7 +1,7 @@
 "use client"
 // The short enquiry form. Sending posts it to the site's own endpoint (app/api/enquiry), which passes it to the CRM;
 // once it's there the form gives way to a thank-you. If it can't be sent (offline, or the CRM doesn't answer), the
-// visitor keeps what they wrote and can send it by email instead, written out and addressed to hello@bgentic.io, so
+// visitor keeps what they wrote and can send it by email instead, written out and addressed to CONTACT_EMAIL (content/site.ts), so
 // an enquiry is never lost.
 import * as React from "react"
 import { Check, Loader2, Send } from "lucide-react"

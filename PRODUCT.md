@@ -82,7 +82,7 @@ Bgentic is an AI consultancy, not a SaaS. The CRM software it works with is a to
 - **No testimonials, quotes, ratings, metrics or "loved by" counts exist.** Never fabricate them.
 - **Legal and contact:**
   - Bgentic Pty Ltd, ACN 699 335 754, ABN 27 699 335 754.
-  - hello@bgentic.io, Sydney NSW.
+  - info@bgentic.io, Sydney NSW.
   - No phone number or street address is on file.
 - **Illustrative demo data must be labelled "Example".** This covers the Order Journey (7:42 am reorder to 2:24 pm delivery) and the "Southside Collision Repairs" trade portal.
 

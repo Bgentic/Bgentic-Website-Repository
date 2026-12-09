@@ -15,11 +15,12 @@ import { cn } from "@/lib/utils"
 // studio, and in it the client's own site as it is today (scripts/client-shots.mjs) on a monitor, a tablet and a
 // phone, as large as the studio allows. Hovering a card lights it and scrolls the site down the monitor, and the
 // studio opens the live site; one hint under the section's heading says so, once for all four. Under each studio:
-// the trade, what runs on Bgentic, the services behind it and their site. No quotes, ratings or results: none are on
-// file. Styles: the 05 section of depth.css.
+// the trade, what runs on Bgentic (and, where there is one, the article on how we did it), the services behind it and
+// their site. No quotes, ratings or results: none are on file. Styles: the 05 section of depth.css.
 //
 // The studio is a second, pointer-only way to the site: out of the tab order and hidden from screen readers, since
-// "Visit site" is the same link for them.
+// "Visit site" is the same link for them. The monitor's screenshot still says what it is (its alt); the tablet and
+// phone repeat it, so theirs are empty.
 //
 // A portrait for a card is a drop-in: a cut-out (transparent) person.webp, .avif or .png in the client's folder
 // stands at the right of the devices, and the devices move over to make room. Without one they compose alone.
@@ -95,7 +96,7 @@ export function ClientsShowcase({ page = false, intro = clientsIntro.intro }: { 
                         <div className="dv-screen">
                           <Image
                             src={`${DIR}/${c.slug}/${d.file}.jpg`}
-                            alt=""
+                            alt={d.id === "monitor" ? `${c.name} website on a desktop screen` : ""}
                             width={d.w}
                             height={d.h}
                             sizes={d.sizes}
@@ -134,6 +135,13 @@ export function ClientsShowcase({ page = false, intro = clientsIntro.intro }: { 
                       <div className="fact-runs">
                         <dt>Runs on Bgentic</dt>
                         <dd>{c.runs}</dd>
+                        {c.caseStudy && (
+                          <dd>
+                            <Link href={c.caseStudy.href} className="link-quiet">
+                              {c.caseStudy.label}
+                            </Link>
+                          </dd>
+                        )}
                       </div>
                       <div className="fact-services">
                         <dt>Services</dt>

@@ -1,24 +1,25 @@
+// /sitemap.xml (build brief §2.2): every page on the www address, each with the date its content last changed. The
+// articles come from the published-posts loader, so a new one is added here when it's published and a draft
+// (`draft: true`) is left out.
 import type { MetadataRoute } from "next"
+import { getPublishedPosts } from "@/lib/blog"
+import { GO_LIVE_DATE, absoluteUrl } from "@/lib/site"
 
-// Served at /sitemap.xml. Lists the public pages of the site.
-const SITE_URL = "https://bgentic.io"
-
-const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
-  { path: "", priority: 1, changeFrequency: "weekly" },
-  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/clients", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
-  { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+// Update a page's date when its content changes.
+const PAGES: { path: string; lastModified: string }[] = [
+  { path: "/", lastModified: GO_LIVE_DATE },
+  { path: "/services", lastModified: GO_LIVE_DATE },
+  { path: "/clients", lastModified: GO_LIVE_DATE },
+  { path: "/pricing", lastModified: GO_LIVE_DATE },
+  { path: "/contact", lastModified: GO_LIVE_DATE },
+  { path: "/about", lastModified: GO_LIVE_DATE },
+  { path: "/blog", lastModified: GO_LIVE_DATE },
+  { path: "/terms", lastModified: "2026-08-11" }, // the effective date shown on /terms: "Effective 11 August 2026"
+  { path: "/privacy", lastModified: "2026-08-11" }, // the effective date shown on /privacy: "Effective 11 August 2026"
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
-  return ROUTES.map(({ path, priority, changeFrequency }) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified,
-    changeFrequency,
-    priority,
-  }))
+  const pages = PAGES.map((p) => ({ url: absoluteUrl(p.path), lastModified: p.lastModified }))
+  const posts = getPublishedPosts().map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: p.dateModified }))
+  return [...pages, ...posts]
 }

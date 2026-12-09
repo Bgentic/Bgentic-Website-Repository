@@ -12,6 +12,8 @@ export type Client = {
   domain: string
   /** the gallery studio's light: warm (sand) or cool (light blue), alternating so neighbours differ */
   tone: "warm" | "cool"
+  /** a write-up of the work, linked under what runs on Bgentic */
+  caseStudy?: { label: string; href: string }
 }
 
 export const CLIENTS: Client[] = [
@@ -36,6 +38,10 @@ export const CLIENTS: Client[] = [
     url: "https://sydneypinkslips.com/",
     domain: "sydneypinkslips.com",
     tone: "cool",
+    caseStudy: {
+      label: "How we automated Sydney Pink Slips",
+      href: "/blog/ai-automation-for-mechanics-and-tradies#a-real-example-sydney-pink-slips",
+    },
   },
   {
     slug: "we-are-art",

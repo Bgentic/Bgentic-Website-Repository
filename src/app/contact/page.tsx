@@ -2,15 +2,19 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, LogIn, Mail, Rocket, type LucideIcon } from "lucide-react"
 import { BookingSection } from "@/components/contact/booking-section"
+import { JsonLd } from "@/components/seo/json-ld"
 import { Faq } from "@/components/site/faq"
 import { SectionHeader } from "@/components/site/section-header"
 import { contactPage } from "@/content/pages"
 import { CONTACT_EMAIL, LOGIN_HREF } from "@/content/site"
+import { breadcrumbSchema } from "@/lib/schema"
+import { buildMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = buildMetadata({
+  title: "Contact Bgentic · Sydney AI Consultancy & Automation",
   description: "Book a discovery call with Bgentic. Tell us where the time goes and we'll reply within one business day.",
-}
+  path: "/contact",
+})
 
 // /contact: booking first, the calendar then the form, over the hero's grid (navy); then the other ways in and the
 // questions people ask before their first call, on cream paper. Styles: the contact page section of depth.css.
@@ -23,6 +27,7 @@ export default function ContactPage() {
   ]
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact" }])} />
       <BookingSection />
 
       <section className="section paper" aria-labelledby="ways-title">

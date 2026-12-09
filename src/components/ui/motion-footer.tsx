@@ -57,10 +57,11 @@ const STYLES = `
   --pill-highlight-hover: color-mix(in oklch, var(--foreground) 20%, transparent);
 }
 
-/* the curtain: only where the whole footer fits on one screen; elsewhere it sits in the flow */
+/* the curtain: only where the whole footer fits on one screen; elsewhere it sits in the flow. Below 880px wide the
+   service pills take two rows, so the footer needs 780px of height there (measured with "From the blog" in it). */
 .cinematic-curtain { position: relative; width: 100%; }
 .cinematic-footer { position: relative; min-height: 100svh; }
-@media (min-width: 768px) and (min-height: 700px) {
+@media (min-width: 880px) and (min-height: 700px), (min-width: 768px) and (min-height: 780px) {
   .cinematic-curtain { height: 100vh; }
   .cinematic-footer { position: fixed; bottom: 0; left: 0; height: 100vh; min-height: 0; }
 }
@@ -262,8 +263,12 @@ const MarqueeItem = () => (
 
 const PILL = "footer-glass-pill rounded-full text-muted-foreground font-medium text-xs md:text-sm hover:text-foreground"
 
+/** a link to one of the newest articles: its breadcrumb label and its address */
+export type FooterPost = { label: string; href: string }
 
-export function CinematicFooter() {
+// `posts` are the newest published articles, worked out on the server in app/layout.tsx (from lib/blog.ts), so no
+// article is sent to the browser just to list three links.
+export function CinematicFooter({ posts = [] }: { posts?: FooterPost[] }) {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const giantTextRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -457,6 +462,23 @@ export function CinematicFooter() {
                 ))}
               </ul>
 
+              {/* the newest articles: on one line from 768px where there's room, so the curtain still holds the whole
+                  footer */}
+              {posts.length > 0 && (
+                <div className="flex flex-col items-center gap-2 md:flex-row md:flex-wrap md:justify-center md:gap-x-6 text-xs md:text-sm text-muted-foreground">
+                  <h3 className="text-[10px] md:text-xs font-bold uppercase tracking-widest">From the blog</h3>
+                  <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                    {posts.map((p) => (
+                      <li key={p.href}>
+                        <Link href={p.href} className="transition-colors hover:text-foreground">
+                          {p.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {/* the rest of the site, the inbox, the app and the legal pages */}
               <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-muted-foreground">
                 <li>
@@ -467,6 +489,16 @@ export function CinematicFooter() {
                 <li>
                   <Link href="/pricing" className="transition-colors hover:text-foreground">
                     Pricing
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="transition-colors hover:text-foreground">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="transition-colors hover:text-foreground">
+                    Blog
                   </Link>
                 </li>
                 <li>
