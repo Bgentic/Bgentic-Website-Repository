@@ -62,17 +62,15 @@ export type StoryParagraph = {
   step: 1 | 2 | 3
 }
 
-/** a card in "What we do" */
+/** a row in "What we do" */
 export type Offer = {
-  /** the card's title, a link to the service on /services */
+  /** the row's title, a link to the service on /services */
   title: string
   text: string
   /** the service section on /services the title links to */
   href: string
-  /** the matching article on the blog, linked under the text */
+  /** the matching article on the blog, linked beside the text */
   guide: Action
-  /** the icon in the card's tile */
-  icon: "websites" | "crm" | "automations" | "bookings" | "search" | "phone"
 }
 
 export type AboutPage = {
@@ -93,6 +91,12 @@ export type AboutPage = {
     eyebrow: string
     title: string
     paragraphs: StoryParagraph[]
+    /** phrases set in ink, a little heavier, so the story can be skimmed. Each is written exactly as it appears in a
+        paragraph, once; the page won't build if one isn't found. */
+    marks: string[]
+    /** the small card under the last paragraph, five stars beside it. Decorative (hidden from screen readers): the
+        paragraph above says it in full. */
+    badge: string
     /** the picture beside the story */
     scene: {
       /** marks the picture as illustrative */
@@ -111,6 +115,8 @@ export type AboutPage = {
   team: {
     eyebrow: string
     title: string
+    /** the line under the heading */
+    intro: string
     /** a placeholder card's line (shown only while SHOW_PLACEHOLDERS is on in content/team.ts) */
     joining: string
   }
@@ -152,7 +158,8 @@ export const aboutPage: AboutPage = {
 
   // ---------------------------------------------------------------- our story
   // Told beside one picture that moves on as you read: the work scattered (the first four paragraphs), brought onto
-  // one system ("So we built…"), then running ("We tested it…").
+  // one system ("So we built…"), then running ("We tested it…"). The first paragraph is the lead, set large; the two
+  // founders (content/team.ts, `founder: true`) sit above the second; the last four are read as chapters.
   story: {
     eyebrow: "Our story",
     title: "Two operators, too many apps, and agencies that didn't deliver",
@@ -182,6 +189,15 @@ export const aboutPage: AboutPage = {
         text: "We tested it on Sydney Pink Slips first. Customers now book online, reminders go out on their own, and every inspection ends with a review request. The business has 75 Google reviews, every one 5 stars. Other business owners started asking how we'd done it, and in June 2026 Bgentic was born.",
       },
     ],
+    marks: [
+      "running a dozen apps",
+      "none of them talking to each other",
+      "couldn't show a single extra booking",
+      "One central system to run the business from",
+      "a website that's actually used",
+      "75 Google reviews, every one 5 stars",
+    ],
+    badge: "75 Google reviews",
     // The picture beside the story: six everyday pieces of work, scattered, then on one system, then running.
     // Illustrative, and labelled so.
     scene: {
@@ -231,28 +247,25 @@ export const aboutPage: AboutPage = {
   },
 
   // ---------------------------------------------------------------- what we do
-  // Six cards: each title links to its service on /services, and the guide under it to the matching article.
+  // Six numbered rows: each title links to its service on /services, and the guide beside it to the matching article.
   // (Brief §7: no AI receptionists or AI phone agents anywhere on this page.)
   offer: {
     eyebrow: "What we do",
     title: "Everything your business runs on, in one place",
     items: [
       {
-        icon: "websites",
         title: "Websites that bring in work",
         text: "Built to rank on Google and in AI search, and to turn visitors into enquiries and bookings.",
         href: "/services#websites",
         guide: { label: "Guide: What is AEO?", href: "/blog/what-is-aeo" },
       },
       {
-        icon: "crm",
         title: "One CRM for the whole business",
         text: "Every customer, conversation, quote, invoice and payment in one place, with a shared inbox for calls, texts, email and web enquiries.",
         href: "/services#crm",
         guide: { label: "Guide: Small business CRM in Australia", href: "/blog/small-business-crm-australia" },
       },
       {
-        icon: "automations",
         title: "Automations",
         text: "Missed-call text-back, booking reminders, quote and payment follow-ups, review requests. The admin runs itself.",
         href: "/services#automations",
@@ -262,7 +275,6 @@ export const aboutPage: AboutPage = {
         },
       },
       {
-        icon: "bookings",
         title: "Bookings and calendars",
         text: "Customers book online into your real availability, with reminders built in.",
         href: "/services#crm",
@@ -272,14 +284,12 @@ export const aboutPage: AboutPage = {
         },
       },
       {
-        icon: "search",
         title: "Google and AI search",
         text: "Google Business Profile set-up, SEO and AEO, so you're the business people, and AI assistants, recommend.",
         href: "/services#seo-marketing",
         guide: { label: "Guide: What is AEO?", href: "/blog/what-is-aeo" },
       },
       {
-        icon: "phone",
         title: "Business phone",
         text: "A business number with call recording, call logs and missed-call text-back.",
         href: "/services#automations",
@@ -351,10 +361,11 @@ export const aboutPage: AboutPage = {
   },
 
   // ---------------------------------------------------------------- the team
-  // The people come from content/team.ts: the founders two across, everyone else four across. Add a person there.
+  // The people come from content/team.ts: one photo grid of everyone, in the order given. Add a person there.
   team: {
     eyebrow: "The team",
     title: "The people behind Bgentic",
+    intro: "Operators and engineers who build your systems, then stay to run them.",
     joining: "Joining the team soon",
   },
 

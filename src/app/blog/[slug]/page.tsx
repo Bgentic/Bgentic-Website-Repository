@@ -157,7 +157,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                   width={1600}
                   height={900}
                   sizes="(min-width: 1024px) 61rem, calc(100vw - 2rem)"
-                  priority
+                  preload
                   className="article-hero-img"
                 />
               </div>

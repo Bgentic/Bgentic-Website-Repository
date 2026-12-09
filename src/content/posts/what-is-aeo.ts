@@ -26,6 +26,10 @@ export const post: PublishedPost = {
   category: "AI search",
   tags: ["AEO", "answer engine optimisation", "AI search", "ChatGPT", "Sydney"],
   breadcrumbLabel: "What is AEO?",
+  // Photo: Swello on Unsplash (Unsplash License), https://unsplash.com/photos/person-typing-on-laptop-at-workspace-z2LZn6fDVyk
+  // Cropped to 16:9 and warmed slightly; the screen is softened so it can't be read, and the laptop's lettering removed.
+  heroImage: "/images/blog/what-is-aeo.jpg",
+  heroAlt: "A person typing on a laptop open to a chat screen at a wooden café table, an iced coffee beside it",
   shortAnswer:
     "AEO (answer engine optimisation) is making your business the one AI assistants name when someone asks them a question. ChatGPT, Gemini, Perplexity, Claude and Google's AI Overviews all qualify. They build answers from what they can find and trust online: your website, Google listing, reviews and directory listings. AEO makes sure those say clearly who you are, what you do, where, and why you're good at it.",
   faq: [

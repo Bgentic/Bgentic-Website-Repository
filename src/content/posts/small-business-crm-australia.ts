@@ -25,6 +25,10 @@ export const post: PublishedPost = {
   category: "CRM",
   tags: ["CRM", "small business", "Australia", "all-in-one business software", "Sydney"],
   breadcrumbLabel: "Small business CRM in Australia",
+  // Photo: Vitaly Gariev on Unsplash (Unsplash License), https://unsplash.com/photos/woman-working-on-a-laptop-surrounded-by-clothes-b4BUv1nnhys
+  // Resized to 1600x900 and warmed slightly.
+  heroImage: "/images/blog/small-business-crm-australia.jpg",
+  heroAlt: "A clothing shop owner on a phone call, working on a laptop at a table in the shop, with jeans, boots and coats on the racks around",
   shortAnswer:
     "The right CRM for a small business is the one that replaces apps instead of adding another. It should hold every customer, every conversation (calls, texts, email, website enquiries), your calendar, quotes, invoices and payments in one place. It should connect to your accounting software and run the follow-ups for you. If your team still copies details between apps, it isn't doing its job.",
   faq: [

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # review stills from scripts/demo-film.mjs --stills
 /scripts/.film-stills
+
+# local tool cache (Impeccable hook), holds machine paths
+.impeccable/hook.cache.json

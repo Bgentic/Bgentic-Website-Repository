@@ -594,6 +594,10 @@
     --paper-shadow: 0 1px 2px rgb(6 11 23 / 0.09), 0 24px 48px -26px rgb(6 11 23 / 0.4);
     background: #d7cfc5;
   }
+  /* the focus ring a step deeper on sand, where the light blue falls under 3:1 (this one is 3.8:1) */
+  .paper-sand :focus-visible {
+    outline-color: #1f5fcc;
+  }
   .paper ::selection {
     color: #fbf7f3;
     background: #060b17;

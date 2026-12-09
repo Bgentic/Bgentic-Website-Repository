@@ -25,8 +25,10 @@ export const post: PublishedPost = {
   category: "Automation",
   tags: ["automation", "tradies", "mechanics", "Sydney"],
   breadcrumbLabel: "AI automation for mechanics and tradies",
-  // heroImage: "/blog/ai-automation-tradies/hero.jpg",  // add when the real photo exists
-  // heroAlt: "A mobile mechanic checking a car in a Sydney driveway",
+  // Photo: Gustavo Fring on Pexels (Pexels License), https://www.pexels.com/photo/a-man-in-blue-jump-suit-6870321/
+  // Cropped to 16:9 and warmed slightly.
+  heroImage: "/images/blog/ai-automation-for-mechanics-and-tradies.jpg",
+  heroAlt: "A mechanic in blue overalls on a phone call, holding an open folder beside an orange car in a repair workshop",
   // ogImage: "/blog/ai-automation-tradies/og.jpg",     // Phase 3 generates OG images
   shortAnswer:
     "Automate the jobs that leak money while you're on the tools. That means texting back missed calls, taking bookings online, sending reminders, following up quotes and asking for reviews. These five need no \"AI magic\". They're simple automations that run in the background, and they usually pay for themselves in the first few saved jobs.",

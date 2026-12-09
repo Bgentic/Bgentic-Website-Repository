@@ -15,6 +15,7 @@ import { aboutPage } from "@/content/about"
 import { team } from "@/content/team"
 import { aboutPageSchema, breadcrumbSchema, personSchema } from "@/lib/schema"
 import { buildMetadata } from "@/lib/seo"
+import "@/styles/about.css"
 
 export const metadata: Metadata = buildMetadata({
   title: aboutPage.meta.title,
@@ -26,8 +27,8 @@ export const metadata: Metadata = buildMetadata({
 // two-tone heading and the company's own papers (navy); our story, told beside a picture that moves on as you read
 // (cream); what we do, six cards (navy); how we work, a bento of four pictured tiles (cream); the team, from
 // content/team.ts (navy); the clients (sand); the close (navy). Every word is in content/about.ts; the people are in
-// content/team.ts. Styles: "about" in styles/editorial.css. The Organization schema is in the layout; this page adds
-// AboutPage, a Person for each real team member and its BreadcrumbList.
+// content/team.ts. Styles: styles/about.css, imported here so only this page loads it. The Organization schema is in
+// the layout; this page adds AboutPage, a Person for each real team member and its BreadcrumbList.
 export default function AboutPage() {
   const { hero, story, offer, principles, team: teamCopy, clients, close } = aboutPage
   const crumbs: Crumb[] = [{ name: hero.crumbs.home, path: "/" }, { name: hero.crumbs.about }]

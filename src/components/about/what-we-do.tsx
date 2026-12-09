@@ -1,60 +1,45 @@
+import type { CSSProperties } from "react"
 import Link from "next/link"
-import { ArrowRight, CalendarCheck, Phone } from "lucide-react"
-import { ServiceIcon } from "@/components/site/service-icons"
-import type { AboutPage, Offer } from "@/content/about"
+import { ArrowRight } from "lucide-react"
+import type { AboutPage } from "@/content/about"
 import { AboutHead } from "./about-head"
 
-// What we do, on navy: six short cards in the glass of /services' path (.path-stop), three across from 1024px, two
-// from 640px, one on phones. Each card's title links to its service on /services (/services#crm), and a small link
-// under the text goes to the matching guide on the blog; the card itself isn't a link, so the two never nest. The
-// four services use their own icons from the rest of the site; bookings and the phone have theirs. Every word is in
-// content/about.ts. Styles: "about: what we do" in styles/editorial.css.
-
-function OfferIcon({ icon }: { icon: Offer["icon"] }) {
-  const p = { className: "size-5", strokeWidth: 1.75, "aria-hidden": true as const }
-  switch (icon) {
-    case "websites":
-      return <ServiceIcon slug="websites" {...p} />
-    case "crm":
-      return <ServiceIcon slug="crm" {...p} />
-    case "automations":
-      return <ServiceIcon slug="automations" {...p} />
-    case "bookings":
-      return <CalendarCheck {...p} />
-    case "search":
-      return <ServiceIcon slug="seo-marketing" {...p} />
-    case "phone":
-      return <Phone {...p} />
-  }
-}
+// What we do, on navy: the six services as a deck of compact cards. From 1024px the eyebrow and heading stay in view
+// on the left (about 5 of 12 columns) while the cards pass on the right (7 of 12); narrower, the heading sits above
+// them. As the page scrolls each card stops near the top of the screen, a little lower than the one before, and the
+// next slides up over it, so they stack like a deck; where the browser can tie an animation to the scroll, the card
+// being covered also shrinks a touch and dims (CSS only, none of it with reduced motion). Each card: its number (01–06,
+// light blue, decorative: the list is ordered), its title linking to the service on /services (/services#crm), its
+// text, and the matching guide on the blog with an arrow. The card itself isn't a link, so the two never nest. Every
+// word is in content/about.ts. Styles: "about: what we do" in styles/about.css.
 
 export function WhatWeDo({ offer }: { offer: AboutPage["offer"] }) {
   return (
     <section className="section lit-b edge" aria-labelledby="offer-title">
-      <div className="container-b">
-        <AboutHead id="offer-title" eyebrow={offer.eyebrow} title={offer.title} />
+      <div className="container-b offer-layout">
+        <AboutHead id="offer-title" eyebrow={offer.eyebrow} title={offer.title} className="offer-head" />
 
-        <ul className="offer-grid">
-          {offer.items.map((item) => (
-            <li key={item.title} className="flex">
-              <div className="path-stop path-stop-static offer-card">
-                <span className="tile size-11 rounded-[0.875rem]">
-                  <OfferIcon icon={item.icon} />
-                </span>
-                <h3 className="path-title">
-                  <Link href={item.href} className="offer-title">
+        <ol className="offer-deck">
+          {offer.items.map((item, i) => (
+            <li key={item.title} className="offer-card" style={{ "--i": i } as CSSProperties}>
+              <span className="offer-num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="offer-body">
+                <h3 className="offer-name">
+                  <Link href={item.href} className="offer-link">
                     {item.title}
                   </Link>
                 </h3>
-                <p className="path-text">{item.text}</p>
-                <Link href={item.guide.href} className="path-service offer-guide">
-                  {item.guide.label}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
+                <p className="offer-text">{item.text}</p>
               </div>
+              <Link href={item.guide.href} className="offer-guide">
+                {item.guide.label}
+                <ArrowRight aria-hidden="true" />
+              </Link>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   )

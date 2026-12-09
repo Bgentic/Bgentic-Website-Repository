@@ -2,7 +2,7 @@ import { BgenticLogo } from "@/components/site/logo"
 
 // /about's opening object: the company's own papers on a slab of the plan's navy glass (.plan-glass, shared with
 // /pricing). The wordmark and the line, then the facts that are true today, each on a hairline. Styles: "about" in
-// styles/editorial.css.
+// styles/about.css.
 export function CompanyCard({ title, facts }: { title: string; facts: { label: string; value: string }[] }) {
   return (
     <div className="plan-glass company-card">

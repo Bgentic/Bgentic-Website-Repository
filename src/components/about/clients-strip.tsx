@@ -1,17 +1,17 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { buttonVariants } from "@/components/ui/button-variants"
 import type { AboutPage } from "@/content/about"
 import { clientBySlug } from "@/content/clients"
 import { CLIENT_CARDS } from "@/content/testimonials"
-import { cn } from "@/lib/utils"
 import { AboutHead } from "./about-head"
 
-// The clients, on sand: one paper card per client, each its logo on its own tile (navy or cream to suit the logo, as
-// on /clients' feedback cards) and its name, linking to the client's card on /clients (/clients#client-<slug>). Two
-// across on phones, four from 1024px; then "See our clients". The names come from content/clients.ts, the order and
-// the words from content/about.ts. Styles: "about: the clients" in styles/editorial.css.
+// The clients, on sand. Across the top, the eyebrow and heading on the left and "See our clients" on the right (under
+// the heading on phones); beneath, each client's logo on a tile of its own (navy or cream to suit the logo, as on
+// /clients' feedback cards) with its name under it, linking to the client's card on /clients
+// (/clients#client-<slug>): four equal tiles across the full width from 768px, two by two below that. The names come
+// from content/clients.ts, the order and the words from content/about.ts. Styles: "about: the clients" in
+// styles/about.css.
 export function ClientsStrip({ clients }: { clients: AboutPage["clients"] }) {
   const items = clients.slugs.map((slug) => {
     const client = clientBySlug(slug)
@@ -20,34 +20,42 @@ export function ClientsStrip({ clients }: { clients: AboutPage["clients"] }) {
     return { slug, name: client.name, logo: card.logo, logoOn: card.logoOn }
   })
   return (
-    <section className="section paper paper-sand" aria-labelledby="clients-strip-title">
+    <section className="section paper paper-sand logo-band" aria-labelledby="clients-strip-title">
       <div className="container-b">
-        <AboutHead id="clients-strip-title" eyebrow={clients.eyebrow} title={clients.title} />
+        <div className="logo-band-top">
+          <AboutHead
+            id="clients-strip-title"
+            eyebrow={clients.eyebrow}
+            title={clients.title}
+            className="logo-band-head"
+          />
+          <Link href={clients.more.href} className="logo-more">
+            {clients.more.label}
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
 
-        <ul className="client-strip">
+        <ul className="logo-tiles">
           {items.map((c) => (
-            <li key={c.slug} className="flex">
-              <Link href={`/clients#client-${c.slug}`} className="client-chip">
-                <span className="client-chip-logo" data-on={c.logoOn}>
-                  <span className="relative block h-full w-full">
-                    <Image src={c.logo} alt="" fill sizes="160px" className="object-contain" />
+            <li key={c.slug}>
+              <Link href={`/clients#client-${c.slug}`} className="logo-tile">
+                <span className="logo-tile-mark" data-on={c.logoOn}>
+                  <span className="logo-tile-box">
+                    <Image
+                      src={c.logo}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 200px, 112px"
+                      className="object-contain"
+                    />
                   </span>
                 </span>
-                <span className="client-chip-name">
-                  {c.name}
-                  <ArrowRight aria-hidden="true" />
-                </span>
+                <span className="logo-tile-name">{c.name}</span>
               </Link>
             </li>
           ))}
         </ul>
-
-        <Link href={clients.more.href} className={cn(buttonVariants({ variant: "glass", size: "md" }), "mt-10")}>
-          {clients.more.label}
-          <ArrowRight aria-hidden="true" />
-        </Link>
       </div>
     </section>
   )
 }
-

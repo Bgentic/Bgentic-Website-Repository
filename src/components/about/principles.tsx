@@ -13,7 +13,7 @@ import { AboutHead } from "./about-head"
 //   Plain English (plain): an example plan, with the one thing we'd leave to a person.
 //   Results you can see (show): a missed call, the text that went back and the booking that came in, arriving in turn.
 // Each picture plays once as its tile comes into view; under reduced motion it's simply there. Every word is in
-// content/about.ts. Styles: "about: how we work" in styles/editorial.css.
+// content/about.ts. Styles: "about: how we work" in styles/about.css.
 
 const set = (vars: Record<string, string | number>) => vars as React.CSSProperties
 

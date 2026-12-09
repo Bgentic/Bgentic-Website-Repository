@@ -22,6 +22,7 @@ export function PostCover({
   cover?: { src: string; alt: string }
   /** the rendered width, for the image's srcset */
   sizes: string
+  /** the largest thing in view (the featured card): preloaded */
   priority?: boolean
   /** cards: the title beside it says it all, so the image is decorative */
   decorative?: boolean
@@ -37,7 +38,7 @@ export function PostCover({
           width={1600}
           height={900}
           sizes={sizes}
-          priority={priority}
+          preload={priority}
           className="cover-img"
         />
       ) : (
