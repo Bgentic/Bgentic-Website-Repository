@@ -2,5 +2,5 @@
 // host: lowercase, hyphens, no dates, no trailing slash (build brief §1).
 export const SITE_URL = "https://www.bgentic.io"
 export const SITE_NAME = "Bgentic"
-export const GO_LIVE_DATE = "2026-12-08" // change to the real go-live date
+export const GO_LIVE_DATE = "2026-12-09" // the day the site went live: the sitemap dates and the launch articles' dates
 export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL : `${SITE_URL}${path}`)
