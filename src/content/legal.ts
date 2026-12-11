@@ -318,6 +318,8 @@ We own, and retain, all rights in the Platform configuration we develop, includi
 
 You must not copy, resell, sublicense, or make our configurations available to any third party, and must not use them to build a competing service.
 
+Where your proposal includes AI Build work, the AI setup we build for you in your own accounts, including assistants, prompts, configurations and integrations, is yours once it is paid in full. Automations and workflows we build on our platform remain ours as set out above, even when they use AI.
+
 ### Licence to us
 
 You grant us a non exclusive licence to use Your Materials only to the extent needed to provide the Services to you. We may name you as a client and use your logo in our marketing unless you tell us in writing that you would prefer we did not.
