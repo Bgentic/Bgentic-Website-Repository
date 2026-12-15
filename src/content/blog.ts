@@ -24,6 +24,7 @@
 import type { ServiceSlug } from "@/content/services"
 import { post as aiAutomationForMechanicsAndTradies } from "@/content/posts/ai-automation-for-mechanics-and-tradies"
 import { post as aiAutomationAgencySydney } from "@/content/posts/ai-automation-agency-sydney"
+import { post as claudeVsChatgptSmallBusinessAustralia } from "@/content/posts/claude-vs-chatgpt-small-business-australia"
 import { post as whatIsAeo } from "@/content/posts/what-is-aeo"
 import { post as smallBusinessCrmAustralia } from "@/content/posts/small-business-crm-australia"
 import { post as aiReceptionistHandover } from "@/content/posts/ai-receptionist-handover"
@@ -120,6 +121,7 @@ export type BlogPost = PublishedPost | DraftPost
 // ------------------------------------------------------------------ the articles
 // The three launch articles share a date, so their order here is their order on the blog: the first is featured.
 export const POSTS: BlogPost[] = [
+  claudeVsChatgptSmallBusinessAustralia,
   aiAutomationAgencySydney,
   aiAutomationForMechanicsAndTradies,
   whatIsAeo,
