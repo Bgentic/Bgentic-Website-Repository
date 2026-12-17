@@ -32,6 +32,7 @@ import { post as missedCallTextBack } from "@/content/posts/missed-call-text-bac
 import { post as oneRecordPerCustomer } from "@/content/posts/one-record-per-customer"
 import { post as websiteEnquiryToPipeline } from "@/content/posts/website-enquiry-to-pipeline"
 import { post as seoForTradiesSydney } from "@/content/posts/seo-for-tradies-sydney"
+import { post as tradieWebsiteDesignSydney } from "@/content/posts/tradie-website-design-sydney"
 
 // ------------------------------------------------------------------ topics
 // An article's `category` is one of these labels. The filter on /blog shows them in this order, after "All", and the
@@ -123,6 +124,7 @@ export type BlogPost = PublishedPost | DraftPost
 // The three launch articles share a date, so their order here is their order on the blog: the first is featured.
 export const POSTS: BlogPost[] = [
   seoForTradiesSydney,
+  tradieWebsiteDesignSydney,
   claudeVsChatgptSmallBusinessAustralia,
   aiAutomationAgencySydney,
   aiAutomationForMechanicsAndTradies,
