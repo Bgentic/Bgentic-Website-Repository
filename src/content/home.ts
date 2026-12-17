@@ -182,6 +182,9 @@ export const contact = {
   },
   // home only, under the email address: the people behind it
   founders: { label: "Meet the founders", href: "/about" },
+  // home only, under "Meet the founders": the referral program (2026-12-17). Kept to one quiet line, the same size as
+  // the links above it, until a bigger home section is signed off.
+  referral: { label: "Refer a business, get a $250 gift card", href: "/referral" },
   // what happens after a visitor sends the form, in order
   next: [
     "Tell us how enquiries, jobs and orders move through your business today.",

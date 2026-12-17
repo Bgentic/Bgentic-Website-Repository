@@ -7,6 +7,8 @@ export const LOGIN_HREF = "https://app.bgentic.io/"
 // links that pointed there (bgentic.io/onboarding) returned a 404.
 export const ONBOARDING_HREF = "/pricing"
 export const BOOK_CALL_HREF = "/contact"
+// the referral program (2026-12-17): linked from the footer, and from the home page's close (content/home.ts)
+export const REFERRAL_LINK = { label: "Refer a business", href: "/referral" }
 
 export const LEGAL = {
   name: "Bgentic Pty Ltd",

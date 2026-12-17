@@ -14,6 +14,7 @@ const PAGES: { path: string; lastModified: string }[] = [
   { path: "/contact", lastModified: GO_LIVE_DATE },
   { path: "/about", lastModified: GO_LIVE_DATE },
   { path: "/blog", lastModified: GO_LIVE_DATE },
+  { path: "/referral", lastModified: "2026-12-17" }, // the referral program page, added
   { path: "/terms", lastModified: "2026-12-11" }, // clause 17 AI Build paragraph added; effective date unchanged
   { path: "/privacy", lastModified: "2026-08-11" }, // the effective date shown on /privacy: "Effective 11 August 2026"
 ]

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, CalendarDays, Mail, Users } from "lucide-react"
+import { ArrowRight, CalendarDays, Gift, Mail, Users } from "lucide-react"
 import { ContactForm } from "@/components/site/contact-form"
 import { buttonVariants } from "@/components/ui/button-variants"
 import { contact } from "@/content/home"
@@ -9,8 +9,9 @@ import { CONTACT_EMAIL } from "@/content/site"
 // panel on the right, and the other way in under the form: a call booked straight on the calendar (/contact). The
 // page's strongest light sits here, still faint. Styles: the 07 section of depth.css.
 // (/contact opens on its own booking section instead: components/contact/booking-section.tsx.) `founders` adds "Meet
-// the founders" (/about) under the email address: home asks for it, the other pages don't.
-export function ContactSection({ founders = false }: { founders?: boolean }) {
+// the founders" (/about) under the email address, and `referral` the referral program (/referral) under that: home
+// asks for both, the other pages don't.
+export function ContactSection({ founders = false, referral = false }: { founders?: boolean; referral?: boolean }) {
   return (
     <section className="section contact-x edge" aria-labelledby="contact-title">
       <div className="container-b grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -39,6 +40,12 @@ export function ContactSection({ founders = false }: { founders?: boolean }) {
               <Link href={contact.founders.href} className="link-quiet inline-flex items-center gap-2 text-[15px]">
                 <Users className="size-4" aria-hidden="true" />
                 {contact.founders.label}
+              </Link>
+            )}
+            {referral && (
+              <Link href={contact.referral.href} className="link-quiet inline-flex items-center gap-2 text-[15px]">
+                <Gift className="size-4" aria-hidden="true" />
+                {contact.referral.label}
               </Link>
             )}
           </div>

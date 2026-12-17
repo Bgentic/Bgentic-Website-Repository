@@ -4,7 +4,7 @@
 const BASE = (process.env.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 const SITE = 'https://www.bgentic.io';
 const POSTS = ['ai-automation-for-mechanics-and-tradies', 'what-is-aeo', 'small-business-crm-australia'];
-const PAGES = ['/', '/services', '/clients', '/pricing', '/contact', '/terms', '/privacy', '/about', '/blog', ...POSTS.map((s) => `/blog/${s}`)];
+const PAGES = ['/', '/services', '/clients', '/pricing', '/contact', '/terms', '/privacy', '/about', '/blog', '/referral', ...POSTS.map((s) => `/blog/${s}`)];
 const DRAFTS = [
   '/blog/ai-receptionist-handover',
   '/blog/missed-call-text-back',

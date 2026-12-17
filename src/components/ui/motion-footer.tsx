@@ -15,7 +15,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowUp, CalendarDays, LogIn, Rocket } from "lucide-react"
 import { SERVICES, serviceHref } from "@/content/services"
-import { CONTACT_EMAIL, LEGAL, LOGIN_HREF, ONBOARDING_HREF } from "@/content/site"
+import { CONTACT_EMAIL, LEGAL, LOGIN_HREF, ONBOARDING_HREF, REFERRAL_LINK } from "@/content/site"
 import { onIdle } from "@/lib/idle"
 import { FINE_POINTER, REDUCED_MOTION } from "@/lib/media"
 import { scrollToTop } from "@/lib/scroll-to-top"
@@ -30,6 +30,9 @@ let gsapLoad: Promise<{ gsap: Gsap; ScrollTrigger: Trigger }> | null = null
 function loadGsap() {
   gsapLoad ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
     gsap.registerPlugin(ScrollTrigger)
+    // No measure of its own when the page finishes loading: that one runs even mid-scroll, and the footer already
+    // measures again whenever the page changes size (below), once the scroll has settled.
+    ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,DOMContentLoaded,resize" })
     return { gsap, ScrollTrigger }
   })
   return gsapLoad
@@ -57,11 +60,14 @@ const STYLES = `
   --pill-highlight-hover: color-mix(in oklch, var(--foreground) 20%, transparent);
 }
 
-/* the curtain: only where the whole footer fits on one screen; elsewhere it sits in the flow. Below 880px wide the
-   service pills take two rows, so the footer needs 780px of height there (measured with "From the blog" in it). */
+/* the curtain: only where the whole footer fits on one screen; elsewhere it sits in the flow. Below 900px wide the
+   service pills take two rows, and up to about 890px the links under them take two lines, so the footer needs up to
+   796px of height there (measured 2026-12-17 with "From the blog" and "Refer a business" in it, and a classic
+   scrollbar; it was 880px and 780px, before the referral link, and the footer's foot was cut off at 880 to 899px
+   wide and 700 to 743px tall). From 900px it needs 682px or less. */
 .cinematic-curtain { position: relative; width: 100%; }
 .cinematic-footer { position: relative; min-height: 100svh; }
-@media (min-width: 880px) and (min-height: 700px), (min-width: 768px) and (min-height: 780px) {
+@media (min-width: 900px) and (min-height: 700px), (min-width: 768px) and (min-height: 800px) {
   .cinematic-curtain { height: 100vh; }
   .cinematic-footer { position: fixed; bottom: 0; left: 0; height: 100vh; min-height: 0; }
 }
@@ -352,10 +358,18 @@ export function CinematicFooter({ posts = [] }: { posts?: FooterPost[] }) {
     // starts and ends, or it would wait for a scroll position the new page never reaches. A measure pauses any scrub
     // in flight and, if the scroll's progress hasn't changed, nothing starts it again; so each is sent on to where the
     // scroll now is, or a reveal caught part way would stop there.
+    // A measure also sets the page to the top and back in the same instant, which stops a smooth scroll in flight (a
+    // link to a heading lower on the page, or a page opened at one), so it waits until the page has stopped scrolling.
+    let lastScroll = 0
+    const onScroll = () => {
+      lastScroll = performance.now()
+    }
+    addEventListener("scroll", onScroll, { passive: true })
     remeasureRef.current = () => {
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {
         if (!lib || !ctx) return
+        if (performance.now() - lastScroll < 150) return remeasureRef.current()
         lib.ScrollTrigger.refresh()
         for (const { scrollTrigger: t } of reveals) {
           const scrub = t?.animation && t.getTween()
@@ -383,6 +397,7 @@ export function CinematicFooter({ posts = [] }: { posts?: FooterPost[] }) {
       reach.disconnect()
       cancelIdle()
       ro.disconnect()
+      removeEventListener("scroll", onScroll)
       window.clearTimeout(timer)
       remeasureRef.current = () => {}
       teardown()
@@ -499,6 +514,11 @@ export function CinematicFooter({ posts = [] }: { posts?: FooterPost[] }) {
                 <li>
                   <Link href="/blog" className="transition-colors hover:text-foreground">
                     Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href={REFERRAL_LINK.href} className="transition-colors hover:text-foreground">
+                    {REFERRAL_LINK.label}
                   </Link>
                 </li>
                 <li>

@@ -39,7 +39,7 @@ export default function Home() {
       <ClientsShowcase />
       <PlanSection />
       <FromTheBlog />
-      <ContactSection founders />
+      <ContactSection founders referral />
     </>
   )
 }

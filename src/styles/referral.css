@@ -1,0 +1,157 @@
+/* /referral's own layout (app/referral/page.tsx imports this; no other page loads it). The page is built from the
+   site's own parts: the navy opening and the breadcrumbs (editorial.css), the eyebrow, the numbered steps and the
+   dark glass frame round the form (.hero-eyebrow, .next and .booking-frame in depth.css). This sets the heading, places
+   the blocks and sizes the form's iframe. */
+
+/* the same layer order as the shared stylesheet, in case this one is read first */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .referral-crumbs {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* the two-tone lockup, as on /about and /pricing: the ask in cream, the reward a step quieter (text on navy, 6.1:1) */
+  .referral-lockup {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 1.45rem + 3.4vw, 4.375rem);
+    font-weight: 560;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    color: var(--b-ink);
+  }
+  .referral-lockup span {
+    display: block;
+  }
+  .referral-lockup span + span {
+    color: var(--b-body);
+  }
+
+  /* Stacked, the blocks read in the page's order: how it works, the reward, the terms, the form, who to ask. From
+     1024px the form takes the right-hand column and the rest stand in the left, top to bottom; the last row takes up
+     whatever height the form has over them. */
+  .referral-grid {
+    display: grid;
+    gap: 3.5rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  @media (min-width: 1024px) {
+    .referral-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: repeat(4, auto) 1fr;
+      align-items: start;
+      column-gap: clamp(3rem, 6vw, 6rem);
+      row-gap: 3rem;
+    }
+    .referral-grid > * {
+      grid-column: 1;
+    }
+    .referral-grid > .referral-form {
+      grid-column: 2;
+      grid-row: 1 / -1;
+    }
+  }
+
+  /* each block: its eyebrow, then what it says */
+  .referral-block > h2 + * {
+    margin-top: 1.5rem;
+  }
+
+  /* how it works: the home close's numbered steps, a size up, since they're what the page explains */
+  .referral-steps li {
+    font-size: 1rem;
+  }
+  .referral-terms-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  /* The form: the CRM's own white card in the calendar's glass frame, which keeps the form 600px wide or under. Over
+     620px the form switches to larger margins of its own, and the height correction in referral-form.tsx is
+     measured for the narrower ones.
+     The height is the form's: the embed script's, plus the margin it leaves out, as --referral-h, set on the frame
+     (referral-form.tsx). The frame holds it (with its own padding) even while the script has the iframe out of the
+     page, so nothing under the form jumps as it loads. Until the form reports, the placeholder holds about the form's
+     own height at that width. */
+  .referral-frame {
+    --referral-placeholder: 89rem;
+    max-width: 38.5rem;
+    min-height: calc(var(--referral-h, var(--referral-placeholder)) + 1rem);
+  }
+  @media (min-width: 640px) {
+    .referral-frame {
+      --referral-placeholder: 84rem;
+    }
+  }
+  /* the iframe takes the same height; it has to beat the one the script writes inline, hence !important. The form's
+     page declares no colour scheme (light) and the site is dark: where the two differ the browser paints an opaque
+     backdrop behind the form, so the iframe is set light to keep its corners clear. */
+  .referral-iframe {
+    display: block;
+    width: 100%;
+    height: var(--referral-h, var(--referral-placeholder)) !important;
+    border: 0;
+    border-radius: 21px;
+    background: transparent;
+    color-scheme: light;
+  }
+
+  /* the reward: three facts, each on a hairline */
+  .referral-facts > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .referral-facts > div:last-child {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .referral-facts dt {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--b-body);
+  }
+  .referral-facts dd {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--b-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* the terms, word for word: a light blue dot to each */
+  .referral-terms {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .referral-terms li {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--b-body);
+  }
+  .referral-terms li::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0.125rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: rgb(59 130 246 / 0.75);
+  }
+
+  /* who to ask */
+  .referral-contact {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--b-body);
+  }
+  .referral-contact a {
+    justify-self: start;
+  }
+}
