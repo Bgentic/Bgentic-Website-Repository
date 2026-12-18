@@ -33,6 +33,7 @@ import { post as oneRecordPerCustomer } from "@/content/posts/one-record-per-cus
 import { post as websiteEnquiryToPipeline } from "@/content/posts/website-enquiry-to-pipeline"
 import { post as seoForTradiesSydney } from "@/content/posts/seo-for-tradies-sydney"
 import { post as tradieWebsiteDesignSydney } from "@/content/posts/tradie-website-design-sydney"
+import { post as aiReceptionistAustralia } from "@/content/posts/ai-receptionist-australia"
 
 // ------------------------------------------------------------------ topics
 // An article's `category` is one of these labels. The filter on /blog shows them in this order, after "All", and the
@@ -125,6 +126,7 @@ export type BlogPost = PublishedPost | DraftPost
 export const POSTS: BlogPost[] = [
   seoForTradiesSydney,
   tradieWebsiteDesignSydney,
+  aiReceptionistAustralia,
   claudeVsChatgptSmallBusinessAustralia,
   aiAutomationAgencySydney,
   aiAutomationForMechanicsAndTradies,
