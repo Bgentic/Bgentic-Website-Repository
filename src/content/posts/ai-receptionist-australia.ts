@@ -25,8 +25,9 @@ export const post: PublishedPost = {
   category: "Automation",
   tags: ["ai receptionist", "missed call", "small business Australia", "call automation"],
   breadcrumbLabel: "AI receptionist Australia",
+  // Photo: Gustavo Fring on Pexels (Pexels License), https://www.pexels.com/photo/elegant-man-in-a-suit-talking-through-the-phone-in-city-7446928/
   heroImage: "/images/blog/ai-receptionist-australia.jpg",
-  heroAlt: "A small business owner checking automated missed-call text replies on a smartphone while working at a trade job in Australia",
+  heroAlt: "Smiling man in a suit, tie and light coat talks on a mobile phone outside a glass office building",
   shortAnswer:
     "Missing calls while you work? Our ai receptionist australia texts back missed callers, logs enquiries to your CRM and keeps your business covered 24/7.",
   faq: [
