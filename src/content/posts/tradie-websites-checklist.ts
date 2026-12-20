@@ -25,8 +25,9 @@ export const post: PublishedPost = {
   category: "Automation",
   tags: ["tradie websites", "online booking", "text-to-pay", "Google reviews", "small business Australia"],
   breadcrumbLabel: "Tradie websites checklist",
+  // Photo: Vitaly Gariev on Pexels (Pexels License), https://www.pexels.com/photo/man-relaxing-indoors-using-smartphone-36712998/
   heroImage: "/images/blog/tradie-websites-checklist.jpg",
-  heroAlt: "A tradie on the tools checking a phone showing an automated booking confirmation and payment link on a job site in Australia",
+  heroAlt: "Smiling bearded man in a cream jumper sits on a couch at home, looking at his smartphone",
   shortAnswer:
     "Tradie websites should take bookings, collect payment by text link and request Google reviews automatically. Here's the checklist to test any site before.",
   faq: [

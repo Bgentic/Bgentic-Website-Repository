@@ -25,8 +25,9 @@ export const post: PublishedPost = {
   category: "Automation",
   tags: ["tradie website", "web design", "local SEO", "small business Australia"],
   breadcrumbLabel: "Tradie website design Sydney",
+  // Photo: Audy of  Course on Pexels (Pexels License), https://www.pexels.com/photo/a-female-electrician-standing-on-a-ladder-and-holding-cables-20500461/
   heroImage: "/images/blog/tradie-website-design-sydney.jpg",
-  heroAlt: "A tradie in a high-visibility vest reviewing a newly launched trade business website on a smartphone at a job site in Sydney",
+  heroAlt: "Tradie in blue overalls crimping a network cable with a crimping tool while standing at a stepladder indoors",
   shortAnswer:
     "Tradie website design in Sydney that takes online bookings, collects payment by text and sends Google review requests after each job. Built.",
   faq: [

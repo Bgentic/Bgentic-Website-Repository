@@ -25,8 +25,9 @@ export const post: PublishedPost = {
   category: "Automation",
   tags: ["SEO", "tradies", "local SEO", "small business Australia"],
   breadcrumbLabel: "SEO for tradies Sydney",
+  // Photo: ranjeet . on Pexels (Pexels License), https://www.pexels.com/photo/a-man-is-working-on-an-electrical-panel-27928760/
   heroImage: "/images/blog/seo-for-tradies-sydney.jpg",
-  heroAlt: "A tradie in a high-visibility vest checking a phone showing Google search results for a local trade business in Sydney",
+  heroAlt: "Tradesman in a grey long-sleeve shirt works on an open electrical switchboard, holding the front panel with both hands",
   shortAnswer:
     "Paying for shared leads eats your margin. This page explains how SEO for tradies in Sydney works, what Bgentic builds, and what it actually costs.",
   faq: [

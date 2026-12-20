@@ -25,8 +25,9 @@ export const post: PublishedPost = {
   category: "Automation",
   tags: ["automation", "CRM", "Sydney", "AI agency"],
   breadcrumbLabel: "AI automation agency Sydney",
+  // Photo: RDNE Stock project on Pexels (Pexels License), https://www.pexels.com/photo/woman-in-dress-sitting-in-front-of-a-laptop-10375901/
   heroImage: "/images/blog/ai-automation-agency-sydney.jpg",
-  heroAlt: "A laptop and smartphone on a desk showing a CRM dashboard, representing AI automation and digital systems for Sydney businesses",
+  heroAlt: "Smiling woman in a red top works at a laptop at a white desk in a bright office with potted plants nearby",
   shortAnswer:
     "Bgentic is a Sydney-based AI automation agency that builds and runs automations, CRM, websites, online stores and SEO for local businesses. We handle the build and the ongoing management so your systems keep working after launch, and you get your hours back.",
   faq: [

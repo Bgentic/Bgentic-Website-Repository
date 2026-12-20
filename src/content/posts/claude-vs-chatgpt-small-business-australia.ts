@@ -25,8 +25,9 @@ export const post: PublishedPost = {
   category: "Automation",
   tags: ["AI tools", "ChatGPT", "Claude", "small business Australia"],
   breadcrumbLabel: "AI tools for small business Australia",
+  // Photo: Kampus Production on Pexels (Pexels License), https://www.pexels.com/photo/woman-in-beige-long-sleeves-using-a-laptop-6684764/
   heroImage: "/images/blog/claude-vs-chatgpt-small-business-australia.jpg",
-  heroAlt: "A laptop on a desk showing two AI chat interfaces side by side, representing a comparison of ChatGPT and Claude for Australian small businesses",
+  heroAlt: "Cafe worker with curly hair typing on a laptop behind a glass pastry display, with a blue folder in the foreground",
   shortAnswer:
     "For Australian small businesses, ChatGPT and Claude are both solid AI tools for writing and admin tasks, with ChatGPT edging ahead for marketing copy and web research, and Claude performing better on long documents and detailed instructions. Neither tool connects to your CRM, website or online store without a custom build. The right choice depends on the specific tasks you need covered, and many businesses end up using both.",
   faq: [
