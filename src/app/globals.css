@@ -10,8 +10,8 @@
 /* Retired code kept for restoring (src/archive/pricing/README.md): its classes stay out of the stylesheet. */
 @source not "../archive";
 
-/* The theme lives on <html data-theme>: "dark" (the default, which the server renders) or "light" (the visitor's
-   choice, lib/theme.ts; its rules are in styles/theme-light.css). `.dark` marks a region that is always dark, so
+/* The theme lives on <html data-theme>: "light" (the default, which the server renders; its rules are in
+   styles/theme-light.css) or "dark" (the visitor's choice, lib/theme.ts). `.dark` marks a region that is always dark, so
    shadcn components inside one pick up their dark styles in either theme. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 

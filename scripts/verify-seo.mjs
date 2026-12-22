@@ -188,7 +188,7 @@ for (const path of PAGES) {
       else fail(path, `missing ${ty} schema`);
     }
     const people = ld.filter((x) => typesOf(x).includes('Person')).length;
-    if (people !== 6) warn(path, `${people} Person entries (6 team members expected)`);
+    if (people !== 5) warn(path, `${people} Person entries (5 team members expected)`);
     for (const id of ['team', 'bayan', 'john']) {
       if (!new RegExp(`\\sid=["']${id}["']`).test(html)) fail(path, `no element with id="${id}"`);
     }

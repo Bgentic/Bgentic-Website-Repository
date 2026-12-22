@@ -1658,7 +1658,7 @@
   /* ------------------------------------------------------------- about: the team */
   /* On navy, from content/team.ts (components/about/team-section.tsx): faces first. The heading and its line in the
      page's column; under them one grid of everyone: one row from 1024px, wider than the column (below), three across
-     from 768px (260px at most), two on phones (the grid no wider than two 260px cards). A card is only a 4:5 photo frame (an 18px squircle, clipped) with the name (16px)
+     from 768px (260px at most), two on phones (the grid no wider than two 260px cards), a short last row centred. A card is only a 4:5 photo frame (an 18px squircle, clipped) with the name (16px)
      and role (14px) beneath; until there's a photo the frame is lit navy with a neutral silhouette. Hover (where there
      is hover) and keyboard focus ease the photo in to 1.03 under a navy shade, strongest at the foot, that brings up
      the background tag, "View profile" and the LinkedIn button; touch screens mark a card that has a profile with a
@@ -1666,22 +1666,30 @@
      /about#<id>: html's scroll-padding keeps it clear of the menu bar, the card adds a little room of its own, and
      arriving by its link rings the frame in light blue for 1.5s. */
   .team-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem 1rem;
     max-width: 33.5rem;
   }
+  .team-grid > .team-card {
+    flex: none;
+    width: calc((100% - 1rem) / 2);
+  }
   @media (min-width: 768px) {
     .team-grid {
-      grid-template-columns: repeat(3, minmax(0, 16.25rem));
       gap: 2.25rem 1.75rem;
-      max-width: none;
+      max-width: 52.25rem;
+    }
+    .team-grid > .team-card {
+      width: calc((100% - 3.5rem) / 3);
     }
   }
   /* From 1024px the row leaves the page's column for the window's full width, its cards kept in from the edges by the
-     side margin (--gutter) and centred where they fit with room to spare: six columns of 248 to 264px. Where six
-     don't fit at 248px (laptops up to about 1680px wide) the row scrolls sideways, snapping card by card, and its
-     edge cuts the next card so there's plainly more; it never wraps. Room above and below keeps focus rings and the
+     side margin (--gutter) and centred where they fit with room to spare: a column each (--team-n, the number of
+     people, set by team-section.tsx) of 216 to 264px. Where they don't fit at 216px (five: windows under about 1260px)
+     the row scrolls sideways, snapping card by card, and its edge cuts the next card so there's plainly more; it
+     never wraps. Room above and below keeps focus rings and the
      arrival ring inside the scroller. */
   @media (min-width: 1024px) {
     .container-b.team-row {
@@ -1690,9 +1698,13 @@
     .team-grid {
       --team-gap: 1.25rem;
       --team-max: 16.5rem;
-      --team-edge: max(var(--gutter), (100% - 6 * var(--team-max) - 5 * var(--team-gap)) / 2);
-      grid-template-columns: repeat(6, clamp(15.5rem, (100% - 5 * var(--team-gap)) / 6, var(--team-max)));
+      --team-gaps: (var(--team-n) - 1) * var(--team-gap);
+      --team-edge: max(var(--gutter), (100% - var(--team-n) * var(--team-max) - var(--team-gaps)) / 2);
+      display: grid;
+      grid-template-columns: repeat(var(--team-n), clamp(13.5rem, (100% - var(--team-gaps)) / var(--team-n), var(--team-max)));
+      justify-content: start;
       gap: var(--team-gap);
+      max-width: none;
       margin-block: -0.75rem -1.25rem;
       padding: 0.75rem var(--team-edge) 1.25rem;
       overflow-x: auto;
@@ -1702,7 +1714,8 @@
       scrollbar-width: thin;
       scrollbar-color: rgb(251 247 243 / 0.2) transparent;
     }
-    .team-card {
+    .team-grid > .team-card {
+      width: auto;
       scroll-snap-align: start;
     }
   }

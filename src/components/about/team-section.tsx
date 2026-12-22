@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import Image from "next/image"
 import { ArrowRight, Plus, X } from "lucide-react"
 import type { AboutPage } from "@/content/about"
@@ -7,8 +8,9 @@ import { TeamProfiles } from "./team-profiles"
 
 // The team, on navy, straight from content/team.ts: faces first, words when asked for. The heading and its line sit in
 // the page's column; the cards, in the order given, are one row from 1024px that runs wider than that column, up to
-// the window less its side margins (248 to 264px a card). Where six don't fit at that size, the row scrolls sideways,
-// card by card, rather than wrapping. Three across from 768px, two on phones, never wider than about 264px a card.
+// the window less its side margins (216 to 264px a card, however many people there are). Where they don't fit at that
+// size, the row scrolls sideways, card by card, rather than wrapping. Three across from 768px, two on phones, a short
+// last row centred, never wider than about 264px a card.
 // Each card is only a 4:5 photo with the name and role under it. Until someone's `photo` is set, their frame is a navy
 // tile with a neutral silhouette; setting `photo` and `photoAlt` in content/team.ts is the only change a new photo
 // needs.
@@ -183,7 +185,7 @@ export function TeamSection({ copy }: { copy: AboutPage["team"] }) {
       {/* the row: in the page's column on phones and tablets; from 1024px the full width of the window */}
       <div className="container-b team-row">
         <TeamProfiles>
-          <ul className="team-grid">
+          <ul className="team-grid" style={{ "--team-n": people.length } as CSSProperties}>
             {people.map((m) =>
               m.placeholder ? <PlaceholderCard key={m.id} line={copy.joining} /> : <MemberCard key={m.id} member={m} />,
             )}

@@ -7,7 +7,7 @@ import { homeMeta } from "@/content/home"
 import { getPublishedPosts } from "@/lib/blog"
 import { organizationSchema } from "@/lib/schema"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
-import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme"
+import { DEFAULT_THEME, THEME_COLOR, THEME_SCRIPT } from "@/lib/theme"
 import "./globals.css"
 
 // Inter carries the text, as on the Deal Desk and the proposals. Geist sets the display: a lighter, more engineered
@@ -51,12 +51,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
+  colorScheme: DEFAULT_THEME,
   viewportFit: "cover",
-  themeColor: THEME_COLOR.dark,
+  themeColor: THEME_COLOR[DEFAULT_THEME],
 }
 
-// Dark is the default and what the server renders (data-theme="dark"); a visitor who chose light (the toggle in the
+// Light is the default and what the server renders (data-theme="light"); a visitor who chose dark (the toggle in the
 // menu bar, components/site/theme-toggle.tsx) has it put on <html> by the script in <head> while the page is parsed,
 // before anything paints, so the wrong theme never flashes and every page stays static (lib/theme.ts).
 // suppressHydrationWarning: that script may have changed data-theme before React wakes up, and the DOM should win.
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-AU"
-      data-theme="dark"
+      data-theme={DEFAULT_THEME}
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${geist.variable}`}
       style={{ viewTransitionName: "root" }}

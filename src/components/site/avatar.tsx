@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 // from screen readers. Used by the article's byline (40px) and author box; the About page can use it too.
 // Styles: "avatar" in styles/editorial.css.
 
-/** "Bayan Jahani" → "BJ", "Kian Le Lievre" → "KL", "Celia" → "C" */
+/** "Bayan Jahani" → "BJ", "Christian Padilla" → "CP", "Celia" → "C" */
 const avatarInitials = (name: string) => {
   const words = name.split(/\s+/).filter(Boolean)
   return words.length > 1 ? `${words[0][0]}${words.at(-1)![0]}`.toUpperCase() : (words[0]?.[0]?.toUpperCase() ?? "")

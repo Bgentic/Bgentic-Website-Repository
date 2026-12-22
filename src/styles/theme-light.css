@@ -1,5 +1,5 @@
-/* The light theme (2026-12-22; made warm the same day). Dark stays the default; <html data-theme="light"> is the
-   visitor's choice (lib/theme.ts, components/site/theme-toggle.tsx).
+/* The light theme (2026-12-22; made warm the same day). The default: the server renders
+   <html data-theme="light">, and dark is the visitor's choice (lib/theme.ts, components/site/theme-toggle.tsx).
 
    Warm paper, not a white screen. The approach, after thefoundryengine.com's light mode (its method, not its colours):
    an off-white page, a slightly deeper tone for alternate bands, cards a step lighter than the band they sit on, a

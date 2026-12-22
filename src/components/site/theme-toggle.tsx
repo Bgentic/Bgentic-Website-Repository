@@ -1,14 +1,14 @@
 "use client"
 // The light and dark switch (2026-12-22), in the menu bar from 1024px and as a row in the phone sheet below that.
-// Dark is the default. The server renders every page dark; the stored choice is already on <html> before the first
+// Light is the default. The server renders every page light; the stored choice is already on <html> before the first
 // paint (lib/theme.ts, the script in app/layout.tsx), so this only reads it, switches it and remembers it.
 // The button in the bar is an icon for the theme you're in, a moon or a sun. Both are in the markup, each with its own
 // label for screen readers, and CSS shows the right one (.theme-is-dark and .theme-is-light in theme-light.css), so
 // nothing changes when the page wakes up; the row's checked state follows once it has (useSyncExternalStore starts
-// from the server's "dark" and moves to the real theme straight after hydration, without a mismatch).
+// from the server's default and moves to the real theme straight after hydration, without a mismatch).
 import * as React from "react"
 import { Moon, Sun } from "lucide-react"
-import { THEME_KEY, readTheme, syncThemeMeta, type Theme } from "@/lib/theme"
+import { DEFAULT_THEME, THEME_KEY, readTheme, syncThemeMeta, type Theme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 const listeners = new Set<() => void>()
@@ -36,7 +36,7 @@ function setTheme(next: Theme) {
 }
 
 export function useTheme(): Theme {
-  return React.useSyncExternalStore(subscribe, readTheme, () => "dark")
+  return React.useSyncExternalStore(subscribe, readTheme, () => DEFAULT_THEME)
 }
 
 /** `icon`: the small round button in the menu bar. `row`: a full-width row in the phone sheet, with its words. */
@@ -45,7 +45,7 @@ export function ThemeToggle({ variant = "icon", className }: { variant?: "icon" 
   const light = theme === "light"
 
   // In development, React's Strict Mode remounts the root once and resets <html> to the attributes in the JSX
-  // (data-theme="dark"), dropping the one the script set; put the stored theme back before paint. In production this
+  // (the default theme), dropping the one the script set; put the stored theme back before paint. In production this
   // finds the attribute already right and changes nothing.
   React.useLayoutEffect(() => {
     let stored: string | null = null

@@ -74,14 +74,6 @@ export const team: TeamMember[] = [
     photoAlt: "Celia Jahani, Business Solution Consultant at Bgentic",
   },
   {
-    id: "kian",
-    name: "Kian Le Lievre",
-    role: "Business Solution Consultant",
-    bio: "",
-    photo: "/images/team/kian.jpg",
-    photoAlt: "Kian Le Lievre, Business Solution Consultant at Bgentic",
-  },
-  {
     id: "elizabelle",
     name: "Elizabelle El-Alam",
     role: "Business Solution Consultant",

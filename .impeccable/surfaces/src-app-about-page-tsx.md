@@ -9,7 +9,7 @@ Scope: /about. Mode: Persuade.
 
 - **Audience and job:** Australian SMB owners deciding whether to trust Bgentic with the systems they run on.
 - **Action:** book a discovery call (/contact); partner action: meet the team (#team) or email.
-- **Proof:** the company's own facts (Bgentic Pty Ltd, ACN, Sydney, the method) and the named team, in this order (user, 2026-12-07): Bayan Jahani (Co-Founder), John Matouk (Co-Founder), Christian Padilla (Software & AI Engineer), Celia Jahani, Kian Le Lievre and Elizabelle El-Alam (Business Solution Consultants). Headshots are placeholders for now. The origin story is still a placeholder, tagged and noindexed until replaced.
+- **Proof:** the company's own facts (Bgentic Pty Ltd, ACN, Sydney, the method) and the named team, in this order (user, 2026-12-07): Bayan Jahani (Co-Founder), John Matouk (Co-Founder), Christian Padilla (Software & AI Engineer), Celia Jahani and Elizabelle El-Alam (Business Solution Consultants). Headshots are placeholders for now. The origin story is still a placeholder, tagged and noindexed until replaced.
 - **Constraints:** no invented people, metrics or testimonials; no stock faces; no eyebrows or decorative pills above headings; social buttons only for real URLs. Copy lives in content/about.ts.
 - **Memorable moment:** the origin story's stage: six scattered, red-flagged pieces of work that settle into one running system as the chapters are read.
 - **Unresolved:** real origin story (and an optional photo), headshots, social links.
