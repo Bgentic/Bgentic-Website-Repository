@@ -1,5 +1,5 @@
 // Heading ids: the anchor every article heading gets, so the contents list (and links from other pages, like the
-// Clients page's link to /blog/ai-automation-for-mechanics-and-tradies#a-real-example-sydney-pink-slips) can point
+// Case Studies page's link to /blog/ai-automation-for-mechanics-and-tradies#a-real-example-sydney-pink-slips) can point
 // at it. The rule (build brief §3): the heading's text without markdown, lowercased; everything but letters,
 // numbers, spaces and hyphens removed; each run of spaces made one hyphen. A repeat on the same page gets -1, -2.
 //   "SEO and AEO: what's the difference?"  →  "seo-and-aeo-whats-the-difference"

@@ -143,7 +143,7 @@ function Payment({ e, play, reduced }: { e: Extract<DeskEvent, { kind: "payment"
           )
         })}
       </span>
-      <span className="text-xs text-slate">{e.detail}</span>
+      <span className="text-xs text-[var(--b-muted)]">{e.detail}</span>
     </div>
   )
 }
@@ -192,7 +192,7 @@ function Steps({ e, play, reduced }: { e: Extract<DeskEvent, { kind: "steps" }>;
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-xs text-slate">{e.detail}</p>
+      <p className="mt-2 text-xs text-[var(--b-muted)]">{e.detail}</p>
     </div>
   )
 }

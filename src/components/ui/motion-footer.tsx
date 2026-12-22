@@ -497,8 +497,8 @@ export function CinematicFooter({ posts = [] }: { posts?: FooterPost[] }) {
               {/* the rest of the site, the inbox, the app and the legal pages */}
               <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-muted-foreground">
                 <li>
-                  <Link href="/clients" className="transition-colors hover:text-foreground">
-                    Clients
+                  <Link href="/case-studies" className="transition-colors hover:text-foreground">
+                    Case Studies
                   </Link>
                 </li>
                 <li>

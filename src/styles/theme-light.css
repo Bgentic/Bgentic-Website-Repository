@@ -1,0 +1,599 @@
+/* The light theme (2026-12-22; made warm the same day). Dark stays the default; <html data-theme="light"> is the
+   visitor's choice (lib/theme.ts, components/site/theme-toggle.tsx).
+
+   Warm paper, not a white screen. The approach, after thefoundryengine.com's light mode (its method, not its colours):
+   an off-white page, a slightly deeper tone for alternate bands, cards a step lighter than the band they sit on, a
+   near-black ink, greys tinted toward the brand, one muted accent, and no shadows: sections part by a small change of
+   tone, surfaces by a faint hairline. The one exception is the menu bar, glass that has to read as a layer
+   above the page: one soft, wide shadow under it (and its phone sheet's).
+
+   The ladder, every neutral tinted from the brand's cream, sand, navy and slate:
+     #f8f4ef  the page ground (the bands that are navy in the dark theme)
+     #f1ece5  the alternate band (the dark theme's cream bands, .paper)
+     #e9e3da  the deeper band (the dark theme's sand bands, .paper-sand), so a cream band next to a sand one still parts
+     #fcfaf7  cards and raised surfaces, the phone sheet, and the tint of the menu bar's glass
+   Text: ink #0f172a (the brand guidelines' navy, the on-light logo's), body #403e47 (slate into navy), quiet #5d5a63
+   (the brand slate). Lines are navy at 8% (hairlines) to 18% (button edges). The accent is the brand's light blue for
+   marks and fills (#3b82f6) and a muted blue for text (#2457b5).
+   Contrast on page / band / deeper band / card: ink 16.3 / 15.2 / 14.0 / 17.1; body 9.6 / 8.9 / 8.2 / 10.1;
+   quiet 6.2 / 5.8 / 5.3 / 6.5; links 6.2 / 5.8 / 5.3 / 6.5. The primary button is navy with a cream label (16.8:1).
+   Form fields' borders are #857f77 (3.8:1 on a card, WCAG's 3:1 for controls). The focus ring is the light blue
+   (3.4:1 on the page), the muted blue on the deeper band (5.3:1).
+
+   Built from the tokens, not page by page: tokens.css's light sheet sits on :root; the re-points below give it this
+   ladder, and depth.css's materials take their light versions (no grain, a hairline for an edge, no shadow). A few
+   things stay navy on purpose, the product showing through (the Band Rule's own exceptions on paper): the app window,
+   the film and its panels, the plan's slab, the engineering strip, the calendar's and the referral form's frames. */
+
+:root[data-theme="light"] {
+  /* the ladder */
+  --b-ground: #f8f4ef;
+  --b-column: #f1ece5;
+  --b-surface: #fcfaf7;
+  --b-surface-tint: #faf7f2;
+  --b-raised: #fcfaf7;
+  --b-card-bg: #fcfaf7;
+  --b-card-bg-hover: #fdfcfa;
+  /* text: one ink, one body, one quiet colour on every band */
+  --b-ink: #0f172a;
+  --b-body: #403e47;
+  --b-slate: #5d5a63;
+  --b-muted: #5d5a63;
+  --b-faint: #5d5a63;
+  /* fills and lines, warm */
+  --b-fill: #ece6de;
+  --b-line: #e6e0d7;
+  --b-line-soft: #eee9e2;
+  --b-line-strong: #d2cabf;
+  --b-hairline: rgb(6 11 23 / 0.08);
+  --b-divider: rgb(6 11 23 / 0.12);
+  --b-card-edge: rgb(6 11 23 / 0.08);
+  --b-card-edge-hover: rgb(6 11 23 / 0.14);
+  --b-glass-line: rgb(6 11 23 / 0.08);
+  --b-glass-edge: rgb(6 11 23 / 0.08);
+  --b-scrollbar: #cfc7bc;
+  --b-sheen-edge: rgb(93 90 99 / 0.16);
+  --b-switch-track: #ddd6cc;
+  --b-switch-track-hover: #d3cbc0;
+  --b-switch-knob: #fcfaf7;
+  --b-seg-track: rgb(6 11 23 / 0.06);
+  --b-seg-thumb: #fcfaf7;
+  --b-tool-hover: rgb(6 11 23 / 0.05);
+  /* the one accent: the light blue for marks and fills, a muted blue for text (#3b82f6 is 3.4:1 on the page) */
+  --b-accent: #3b82f6;
+  --b-accent-hover: #5692f6;
+  --b-accent-text: #2457b5;
+  --b-accent-600: #2457b5;
+  /* No shadows. Each is an empty shadow rather than `none`, so the lists that add an edge to it stay valid. */
+  --b-shadow-sheet: 0 0 #0000;
+  --b-shadow-card: 0 0 #0000;
+  --b-shadow-lift: 0 0 #0000;
+  --b-shadow-float: 0 0 #0000;
+  --b-card-sheen: 0 0 #0000;
+  --b-glass-shadow: 0 0 #0000;
+  /* near-solid glass: at tokens' 72% the home page's floating desk went grey over the dark app window behind it */
+  --b-glass-bg: rgb(252 250 247 / 0.96);
+  --b-glass-pane: rgb(252 250 247 / 0.9);
+  --b-toolbar-bg: rgb(248 244 239 / 0.86);
+  /* the materials depth.css draws with: no grain (it reads as dither on a light screen), a hairline for an edge, paper
+     a card a step lighter than its band, and no shadow under anything */
+  --grain: none;
+  --edge: inset 0 0 0 1px rgb(6 11 23 / 0.08);
+  --logo-ink: #0f172a;
+  --paper: #fcfaf7;
+  --paper-edge: inset 0 0 0 1px rgb(6 11 23 / 0.08);
+  --paper-shadow: 0 0 #0000;
+  --lt-glass: #fcfaf7;
+  --lt-glass-edge: inset 0 0 0 1px rgb(6 11 23 / 0.1);
+  --lt-lift: 0 0 #0000;
+  --lt-island-shadow: 0 0 #0000;
+}
+
+/* The bands. Cream becomes the alternate tone, sand the deeper one, and each takes the same ink, body and quiet colour
+   as the page (in the dark theme each band had its own). Cards on them are a step lighter, edged by a hairline. */
+:root[data-theme="light"] .paper {
+  --b-ink: #0f172a;
+  --b-body: #403e47;
+  --b-slate: #5d5a63;
+  --b-faint: #5d5a63;
+  --b-column: #f1ece5;
+  --b-accent-text: #2457b5;
+  --b-line: rgb(6 11 23 / 0.1);
+  --grain: none;
+  --edge: inset 0 0 0 1px rgb(6 11 23 / 0.08);
+  --paper: #fcfaf7;
+  --paper-edge: inset 0 0 0 1px rgb(6 11 23 / 0.07);
+  --paper-shadow: 0 0 #0000;
+  color: #0f172a;
+  background: #f1ece5;
+}
+:root[data-theme="light"] .paper-sand {
+  --b-body: #403e47;
+  --b-slate: #5d5a63;
+  --b-faint: #5d5a63;
+  --b-column: #e9e3da;
+  --paper-shadow: 0 0 #0000;
+  background: #e9e3da;
+}
+:root[data-theme="light"] .paper-sand :focus-visible {
+  outline-color: #2457b5;
+}
+
+/* The footer's quiet text takes the body colour: on a phone its pills sit over the giant grey wordmark. */
+:root[data-theme="light"] .cinematic-footer {
+  --muted-foreground: var(--b-body);
+}
+/* The footer, flat: its pills are cards edged by a hairline, the tilted marquee a band of the alternate tone, the
+   headline ink into body with no glow, and the aurora a faint blue. Its own styles are inline and unlayered
+   (components/ui/motion-footer.tsx), so these are too. */
+:root[data-theme="light"] .cinematic-footer-wrapper {
+  --pill-bg-1: #fcfaf7;
+  --pill-bg-2: #fcfaf7;
+  --pill-border: rgb(6 11 23 / 0.1);
+  --pill-bg-1-hover: #fdfcfa;
+  --pill-bg-2-hover: #fdfcfa;
+  --pill-border-hover: rgb(6 11 23 / 0.22);
+}
+:root[data-theme="light"] .footer-glass-pill,
+:root[data-theme="light"] .footer-glass-pill:hover {
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-theme="light"] .footer-marquee {
+  background: #f1ece5;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-theme="light"] .footer-text-glow {
+  background: linear-gradient(180deg, #0f172a 0%, #403e47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: none;
+}
+/* no aurora: a blue haze on the cream reads as a cool grey smudge */
+:root[data-theme="light"] .footer-aurora {
+  display: none;
+}
+
+/* Navy islands: inside one the dark tokens come back, so its text, lines and logo read light at the dark theme's
+   contrast (the app window and the film's panels, the film, the calendar's and the referral form's frames, the plan's
+   slab, the engineering strip, the offer cards, the about page's stage, the blog's covers and the byline avatar). The
+   step discs are navy but take no tokens but the ring, which is their band's tone. */
+:root[data-theme="light"]
+  :is(
+    .eng, .mac, .side-panel, .plan-glass, .plan-island, .booking-frame, .reel-frame, .cs-frame, .offer-card, .stage,
+    .dash-card, .showcase-card, .avatar, .cover
+  ) {
+  --b-ink: #fbf7f3;
+  --b-body: #938f8c;
+  --b-slate: #8e8c89;
+  --b-muted: #a6a29d;
+  --b-faint: #8e8c89;
+  --b-ground: #060b17;
+  --b-column: #060b17;
+  --b-surface: #0c101c;
+  --b-surface-tint: #1c212b;
+  --b-raised: #0f141f;
+  --b-fill: #2e313b;
+  --b-line: #32363f;
+  --b-line-soft: #262a33;
+  --b-line-strong: #45474f;
+  --b-hairline: rgb(255 255 255 / 0.08);
+  --b-divider: rgb(255 255 255 / 0.12);
+  --b-card-bg: #20242f;
+  --b-card-bg-hover: #262a33;
+  --b-card-edge: rgb(255 255 255 / 0.08);
+  --b-glass-bg: rgb(35 39 49 / 0.7);
+  --b-sky-50: #102141;
+  --b-sky-100: #17315d;
+  --b-sky-200: #204685;
+  --b-accent-text: #3b82f6;
+  --b-accent-600: #3b82f6;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
+  --edge: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --logo-ink: #ffffff;
+  color-scheme: dark;
+}
+
+@layer components {
+  /* ------------------------------------------------------------- the switch */
+  /* The bar's button shows the theme you're in, a moon or a sun. Both are in the markup and CSS shows the right one. */
+  .theme-is-dark {
+    display: block;
+  }
+  .theme-is-light {
+    display: none;
+  }
+  :root[data-theme="light"] .theme-is-light {
+    display: block;
+  }
+  :root[data-theme="light"] .theme-is-dark {
+    display: none;
+  }
+  /* the phone sheet's row: a small track and knob, on in the light theme */
+  .theme-track {
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, currentColor 22%, transparent);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .theme-knob {
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 999px;
+    background: var(--b-ink);
+    transition: translate 200ms var(--ease-spring);
+  }
+  [aria-checked="true"] > .theme-track {
+    background: var(--b-accent);
+  }
+  [aria-checked="true"] > .theme-track > .theme-knob {
+    translate: 1rem 0;
+    background: #060b17;
+  }
+
+  /* ------------------------------------------------------------- the menu bar */
+  /* The bar takes its material, line and wells from this theme's tokens (depth.css); here the sheet's shadow is a soft
+     navy one, and the scrim a light navy veil. */
+  /* The menu bar's glass (depth.css, "navigation: a glass bar"): a cream tint, never solid, thin at the top of a page
+     and thicker once scrolled; a warm sheen falling from its top edge to the faintest blue at its foot, a navy
+     hairline under a lit lip, and the one soft shade this theme allows, with the sheet's. The sheet is solid. */
+  :root[data-theme="light"] .nav-shell {
+    --glass-fill: rgb(252 250 247 / 0.36);
+    --glass-fill-on: rgb(252 250 247 / 0.45);
+    --glass-sheen: linear-gradient(180deg, rgb(255 253 250 / 0.55), rgb(255 253 250 / 0.22) 65%, rgb(59 130 246 / 0.07));
+    --glass-edge: rgb(6 11 23 / 0.14);
+    --glass-rim: rgb(255 255 255 / 0.9);
+    --glass-lip: rgb(255 255 255 / 0.6);
+    --glass-shade: rgb(6 11 23 / 0.07);
+    --nav-label: color-mix(in srgb, var(--b-ink) 78%, transparent);
+    --nav-pill-edge: rgb(15 23 42 / 0.2);
+    --nav-cta: #cfdef8; /* the brand blue as a pale tint, solid so its navy label holds over anything (13:1) */
+    --nav-cta-on: #bdd2f6;
+    --nav-sheet-shadow: 0 24px 48px -28px rgb(6 11 23 / 0.22);
+    --nav-scrim: rgb(64 62 71 / 0.22); /* a warm veil (the body ink), not navy: navy turned the cream page grey */
+  }
+
+  /* ------------------------------------------------------------- buttons */
+  /* Outside the navy islands: the primary is navy with a cream label (16.8:1), flat, lit only by a faint top edge;
+     its partner is an outline, the page showing through, navy hairline and ink label. Neither casts a shadow. Inside
+     an island the dark theme's buttons stay (the light blue with a navy label, and clear glass). */
+  :root[data-theme="light"]
+    .btn-primary:not(
+      :is(.eng, .mac, .side-panel, .plan-glass, .plan-island, .booking-frame, .reel-frame, .cs-frame, .offer-card, .stage) *
+    ) {
+    color: #fbf7f3;
+    background: linear-gradient(180deg, #1a2336, #0f172a);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  :root[data-theme="light"]
+    .btn-glass:not(
+      :is(.eng, .mac, .side-panel, .plan-glass, .plan-island, .booking-frame, .reel-frame, .cs-frame, .offer-card, .stage) *
+    ) {
+    color: var(--b-ink);
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px rgb(6 11 23 / 0.18);
+  }
+  :root[data-theme="light"]
+    :is(.btn-primary, .btn-glass):not(
+      :is(.eng, .mac, .side-panel, .plan-glass, .plan-island, .booking-frame, .reel-frame, .cs-frame, .offer-card, .stage) *
+    )::before {
+    background: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root[data-theme="light"]
+      .btn-primary:not(
+        :is(.eng, .mac, .side-panel, .plan-glass, .plan-island, .booking-frame, .reel-frame, .cs-frame, .offer-card, .stage) *
+      ):hover {
+      background: linear-gradient(180deg, #252f45, #1a2336);
+    }
+    :root[data-theme="light"]
+      .btn-glass:not(
+        :is(.eng, .mac, .side-panel, .plan-glass, .plan-island, .booking-frame, .reel-frame, .cs-frame, .offer-card, .stage) *
+      ):hover {
+      background: rgb(6 11 23 / 0.04);
+      box-shadow: inset 0 0 0 1px rgb(6 11 23 / 0.26);
+    }
+  }
+  /* icon tiles: a blue mark on a faint blue well, flat */
+  :root[data-theme="light"] .tile:not(.eng *) {
+    color: #3b82f6;
+    background: rgb(59 130 246 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(59 130 246 / 0.16);
+  }
+
+  /* ------------------------------------------------------------- grounds */
+  /* Flat. The dark theme's faint navy light and its vignettes have no light equivalent; the sky and white glows the
+     light theme had here were the glare, so every opening and every navy band is simply the page ground. Sections part
+     by tone, so the lit top edges go. */
+  :root[data-theme="light"]
+    :is(.lit-a, .lit-b, .demos, .system, .contact-x, .hero-x, .hero, .booking, .plan-hero, .ed-hero) {
+    background: var(--b-ground);
+  }
+  :root[data-theme="light"] :is(.edge, .system)::before {
+    background: none;
+  }
+
+  /* ------------------------------------------------------------- the hero */
+  /* The coloured phrase runs from the muted blue into the ink. The orb and the grid are drawn in light ink on black for
+     a screen blend; here they're inverted (black to white, the hue turned back to blue) and multiplied, so the same
+     drawings come out as ink on the page, held a little over half strength so the orb is a soft mark rather than a dark
+     mass, and its highlight a haze rather than a black spot. Inverted alone the ribbons came out a dusty grey; a lift
+     in saturation turns them back toward the brand's blue-slate ink. Same object, same motion. */
+  :root[data-theme="light"] .t-glow {
+    background: linear-gradient(90deg, #2457b5 0%, #0f172a 78%, #0f172a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: none;
+  }
+  :root[data-theme="light"] .hero-veil {
+    background: radial-gradient(36rem 26rem at 22% 58%, rgb(248 244 239 / 0.8), transparent 72%);
+  }
+  :root[data-theme="light"] .hero-backdrop {
+    filter: invert(1) hue-rotate(180deg);
+    opacity: 0.6;
+  }
+  :root[data-theme="light"] .hero-orb {
+    filter: invert(1) hue-rotate(180deg) saturate(1.8);
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+    /* the glass core's highlight (up and left of centre) inverts into a grey thumbprint; fading the orb there turns
+       it back into a highlight, the paper showing through */
+    --core: radial-gradient(circle at 46% 46%, rgb(0 0 0 / 0.2) 0, rgb(0 0 0 / 0.35) 2.5%, #000 7.5%);
+    -webkit-mask-image: var(--core);
+    mask-image: var(--core);
+  }
+  :root[data-theme="light"] .hero-halo {
+    opacity: 0;
+  }
+  :root[data-theme="light"] .hero-aside {
+    border-top-color: rgb(6 11 23 / 0.08);
+  }
+
+  /* ------------------------------------------------------------- light surfaces */
+  /* The navy bands' glass cards become cards a step lighter than the page, edged by a hairline: the services path, the
+     client cards, the system's tool dock, the contact form. Hover is the accent's hairline; nothing lifts. */
+  :root[data-theme="light"] :is(.path-stop, .client, .tool-dock, .contact-card) {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--paper-edge);
+  }
+  :root[data-theme="light"] .path.stack {
+    --stack-shade: rgb(6 11 23 / 0.05);
+    --stack-cast: rgb(6 11 23 / 0.12);
+  }
+  :root[data-theme="light"] .path.stack .path-stop {
+    background: var(--paper);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root[data-theme="light"] .path-stop:not(.path-stop-static):hover,
+    :root[data-theme="light"] .client:hover {
+      box-shadow: inset 0 0 0 1px rgb(36 87 181 / 0.55);
+    }
+  }
+  :root[data-theme="light"] .client:has(:focus-visible) {
+    box-shadow:
+      inset 0 0 0 1px rgb(36 87 181 / 0.8),
+      0 0 0 4px rgb(59 130 246 / 0.14);
+  }
+  :root[data-theme="light"] .client-stage::after {
+    background: linear-gradient(180deg, transparent, rgb(6 11 23 / 0.14));
+  }
+  /* fields are light wells with a warm border at 3.8:1, so each one reads as a field (WCAG's 3:1 for controls) */
+  :root[data-theme="light"] .contact-card .field {
+    background: #fffefc;
+    border-color: #857f77;
+    box-shadow: none;
+  }
+  :root[data-theme="light"] .contact-card .field:hover {
+    border-color: #5d5a63;
+  }
+  :root[data-theme="light"] .contact-card .field:focus-visible {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 0.2);
+  }
+  /* a field with an error keeps the red edge globals.css gives it (4.5:1 on the field) */
+  :root[data-theme="light"] .contact-card .field[aria-invalid="true"] {
+    border-color: var(--b-danger);
+  }
+  /* small controls: the film's controls, the "or" between the two ways in, the blog's topics */
+  :root[data-theme="light"] :is(.reel-ctl, .booking-or span, .filter-track) {
+    background: var(--lt-glass);
+    box-shadow: var(--lt-glass-edge);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root[data-theme="light"] .reel-ctl:hover {
+      background: #fefdfb;
+    }
+    :root[data-theme="light"] .filter-pill:not([aria-pressed="true"]):hover {
+      background-color: rgb(6 11 23 / 0.04);
+    }
+  }
+  :root[data-theme="light"] .reel-ctl svg {
+    color: rgb(6 11 23 / 0.7);
+  }
+  :root[data-theme="light"] .filter-cap,
+  :root[data-theme="light"] .filter-track:not(:has(> .filter-cap[data-on])) .filter-pill[aria-pressed="true"] {
+    background: rgb(6 11 23 / 0.07);
+    box-shadow: none;
+  }
+  :root[data-theme="light"] .booking-or::before {
+    background: linear-gradient(90deg, transparent, rgb(6 11 23 / 0.14));
+  }
+  :root[data-theme="light"] .booking-or::after {
+    background: linear-gradient(90deg, rgb(6 11 23 / 0.14), transparent);
+  }
+  @media (min-width: 1024px) {
+    :root[data-theme="light"] .booking-or::after {
+      background: linear-gradient(180deg, rgb(6 11 23 / 0.14), transparent 75%);
+    }
+  }
+  /* text drawn in the fill blue reads as the muted blue on a light ground (#3b82f6 is 3.4:1, #2457b5 6.2:1) */
+  :root[data-theme="light"] .path-service {
+    color: var(--b-accent-text);
+  }
+  /* the numbered steps: ink figures on a faint blue disc */
+  :root[data-theme="light"] .next-num {
+    color: var(--b-ink);
+    background: rgb(59 130 246 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(59 130 246 / 0.28);
+  }
+
+  /* ------------------------------------------------------------- the pieces drawn on cards */
+  /* The product pieces drawn on the cards (the week's notes, invoices, calendar events and chat bubbles; the bento's
+     example panels; the case studies' devices; the services showcase; an article's cover frame) keep their own edges
+     and lose what they cast. A service card answers the pointer with its blue edge light alone, and the case studies'
+     stacked cards take this theme's tones, so the active card's plate is a navy hairline's weight. */
+  :root[data-theme="light"] :is(.scene-note, .inv) {
+    box-shadow: inset 0 0 0 1px rgb(6 11 23 / 0.1);
+  }
+  :root[data-theme="light"] .cal-a {
+    box-shadow: inset 0 0 0 1px rgb(59 130 246 / 0.4);
+  }
+  :root[data-theme="light"] .cal-b {
+    box-shadow: inset 0 0 0 1px rgb(217 58 64 / 0.5);
+  }
+  :root[data-theme="light"] .bubble-out {
+    box-shadow: inset 0 0 0 1px rgb(59 130 246 / 0.35);
+  }
+  /* the red alert marks on those notes keep their fill and lose the red drop under it */
+  :root[data-theme="light"] .scene-chip[data-solid] {
+    box-shadow: none;
+  }
+  :root[data-theme="light"] .scene-note[data-alert] .scene-ico {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  :root[data-theme="light"] .paper .dash-card {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.07),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  :root[data-theme="light"] .dv {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.09),
+      inset 0 1px 0 rgb(255 255 255 / 0.2);
+  }
+  :root[data-theme="light"] .showcase-row {
+    filter: none;
+  }
+  :root[data-theme="light"] .article-cover-frame {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  /* The steps' numbered discs are light, like the next-step numbers: the ink on a blue-tinted disc with a blue hairline
+     (15:1), solid so the rail stops at its edge, ringed in the band's own tone where the rail meets it. Navy here made
+     five small discs the heaviest marks on the band. On phones, where each sits inside its card's corner, no ring. */
+  :root[data-theme="light"] .step-node {
+    /* literal, not the tokens: depth.css's paper-island list puts the dark tokens back on this element */
+    color: #0f172a;
+    background: linear-gradient(rgb(59 130 246 / 0.1), rgb(59 130 246 / 0.1)), #fcfaf7;
+    box-shadow:
+      inset 0 0 0 1px rgb(59 130 246 / 0.35),
+      0 0 0 6px var(--b-column);
+  }
+  @media (max-width: 639px) {
+    :root[data-theme="light"] .steps.stack .step-node {
+      box-shadow: inset 0 0 0 1px rgb(59 130 246 / 0.35);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root[data-theme="light"] .paper .svc:hover {
+      box-shadow: var(--paper-shadow);
+    }
+  }
+  :root[data-theme="light"] .stagger-paper {
+    --card: #fcfaf7;
+    --muted: #e9e3da;
+    --border: rgb(6 11 23 / 0.1);
+    --background: #e9e3da;
+  }
+
+  /* ------------------------------------------------------------- the navy islands' material */
+  /* Glass drawn semi-transparent over navy would go grey over a light ground, so each island is solid navy here, edged
+     by its own hairline, with nothing under it: a navy panel on warm paper needs no shadow to stand apart. */
+  :root[data-theme="light"] .mac {
+    background: var(--grain), linear-gradient(180deg, #111621, #060b17);
+    box-shadow: var(--edge);
+  }
+  :root[data-theme="light"] .side-panel {
+    box-shadow:
+      0 0 0 1px rgb(6 11 23 / 0.6),
+      var(--edge);
+  }
+  :root[data-theme="light"] .eng {
+    background:
+      var(--grain),
+      radial-gradient(70% 140% at 100% 50%, rgb(59 130 246 / 0.08), transparent 70%),
+      linear-gradient(180deg, #111621, #060b17);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  :root[data-theme="light"] .plan-glass {
+    background:
+      var(--grain),
+      linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 9rem),
+      radial-gradient(60% 50% at 0% 0%, rgb(59 130 246 / 0.08), transparent 72%),
+      linear-gradient(180deg, #121722, #090d18);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  :root[data-theme="light"] .booking-frame {
+    background:
+      var(--grain),
+      radial-gradient(90% 60% at 50% 0%, rgb(59 130 246 / 0.1), transparent 70%),
+      linear-gradient(180deg, #111621, #060b17);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+      inset 0 0 0 1px rgb(59 130 246 / 0.24),
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  :root[data-theme="light"] .reel-frame {
+    background:
+      var(--grain),
+      linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02) 40%, rgb(255 255 255 / 0.03)),
+      #0c101c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.16);
+  }
+  :root[data-theme="light"] .reel-glow {
+    background: radial-gradient(closest-side, rgb(59 130 246 / 0.08), transparent);
+  }
+  :root[data-theme="light"] :is(.cs-frame, .offer-card, .stage) {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  /* Every colour changes at once on a switch: transitions are held off for its frame, so nothing fades through a
+     half-way colour (components/site/theme-toggle.tsx sets and clears the attribute). */
+  :root[data-theme-switching] *,
+  :root[data-theme-switching] *::before,
+  :root[data-theme-switching] *::after {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-track,
+    .theme-knob {
+      transition: none;
+    }
+  }
+}

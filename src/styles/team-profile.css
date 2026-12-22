@@ -119,7 +119,7 @@ html:has(.team-profile[open]) {
    of the page holds still: the site's page transition (depth.css) is set aside, and the menu bar is left in the
    page, under the backdrop. Opening, only the backdrop's own fade shows; closing, the page without the profile
    fades in over the one with it. */
-html[data-team-vt] .nav-pill {
+html[data-team-vt] .nav-shell {
   view-transition-name: none;
 }
 html[data-team-vt]::view-transition {

@@ -19,12 +19,16 @@ export const LEGAL = {
   privacy: "/privacy",
 }
 
-// the menu bar and the phone sheet, in this order (About and Blog added 2026-12-07, before Contact so it stays last)
+// the menu bar's links and the phone sheet's, in this order (About and Blog added 2026-12-07, Referrals 2026-12-22).
+// "Clients" became "Case Studies" on 2026-12-22, at /case-studies; /clients redirects there (next.config.ts).
 export const NAV = [
   { label: "Services", href: "/services" },
-  { label: "Clients", href: "/clients" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Referrals", href: "/referral" },
 ]
+// Contact is the bar's one filled button, last on the right (2026-12-22; it was the seventh text link). "Contact"
+// rather than "Book a call": the page offers both ways in, a call or a message (content/pages.ts, contactPage).
+export const NAV_CTA = { label: "Contact", href: BOOK_CALL_HREF }

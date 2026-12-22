@@ -1,5 +1,8 @@
 // The Terms of Service and the Privacy Policy, word for word as supplied (Legal.txt, 2026-11-10, version 1.0,
 // effective 11 August 2026). Locked: change them only with sign-off. Rendered by components/legal/legal-document.tsx.
+// Privacy Policy, 2026-12-22 (Bayan, for the new Australian privacy law): one sentence added under section 08's table,
+// on sharing with third-party AI providers (named in that table and in the Terms' Schedule 2), and a "Last updated"
+// date beside the version. The version number and the effective date are unchanged.
 //
 // The body is light markdown, one block per paragraph:
 //   ## 01. Title          a numbered section (its anchor is #s-01; a schedule's is #schedule-1)
@@ -610,7 +613,7 @@ export const PRIVACY: LegalDoc = {
     "How Bgentic Pty Ltd handles personal information, in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles.",
   intro:
     "Bgentic Pty Ltd ACN 699 335 754, ABN 27 699 335 754, respects your privacy. This policy explains how we handle personal information, and we handle it in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles.",
-  version: "Version 1.0. Effective 11 August 2026.",
+  version: "Version 1.0. Effective 11 August 2026. Last updated 22 December 2026.",
   body: `
 ## 01. About this policy
 
@@ -710,6 +713,8 @@ We do not sell personal information. We disclose it only as set out below.
 | Anthropic (Claude), OpenAI (ChatGPT) | AI assistance, content generation, summarisation | United States |
 | Xero | Accounting, invoicing and financial records | Australia, New Zealand |
 | Meta, Google | Advertising and lead integrations, where enabled | United States |
+
+We may use or share your data and information with third-party AI providers, as we do with other third parties.
 
 We may also disclose personal information:
 
@@ -829,7 +834,7 @@ For any privacy question, request or complaint:
     "ACN 699 335 754. ABN 27 699 335 754.",
     "Sydney, New South Wales, Australia",
     "info@bgentic.io, 0485 080 943",
-    "Privacy Policy version 1.0. Effective 11 August 2026.",
+    "Privacy Policy version 1.0. Effective 11 August 2026. Last updated 22 December 2026.",
   ],
   seeAlso: { label: "Terms of Service", href: "/terms" },
 }

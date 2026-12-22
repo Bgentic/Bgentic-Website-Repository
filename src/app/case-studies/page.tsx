@@ -8,17 +8,17 @@ import { breadcrumbSchema } from "@/lib/schema"
 import { buildMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = buildMetadata({
-  title: "Clients: Sydney Businesses We Run Systems For · Bgentic",
+  title: "Case Studies: Sydney Businesses We Run Systems For · Bgentic",
   description: "Sydney businesses that run their bookings, inboxes, invoicing and websites on systems Bgentic built and keeps running.",
-  path: "/clients",
+  path: "/case-studies",
 })
 
-// /clients: the home page's client gallery opens the page (navy, full width), then client feedback (sand), then the
-// close (navy).
-export default function ClientsPage() {
+// /case-studies (was /clients until 2026-12-22; that address redirects here): the home page's client gallery opens the
+// page (navy, full width), then client feedback (sand), then the close (navy).
+export default function CaseStudiesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Clients" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Case Studies" }])} />
       <ClientsShowcase page intro={clientsPage.intro} />
       <ClientFeedback />
       <ContactSection />

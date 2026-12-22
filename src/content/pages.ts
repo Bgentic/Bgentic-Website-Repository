@@ -5,7 +5,8 @@ import type { ServiceSlug } from "@/content/services"
 
 export const servicesPage = {
   title: "Six services, one team.",
-  lede: "Start with the one that hurts most. Each service is built to plug into the others, and we keep all of it running, so you're never left holding a system nobody understands.",
+  // rewritten 2026-12-22 (Bayan's list): name the six first, in plain words, then how to start
+  lede: "Websites, CRM, automations, online stores, SEO and AI consultancy. Start with the one that costs you the most time. Each one plugs into the others, and we keep all of it running.",
   // the showreel at the top of the page; `description` is what screen readers hear in place of the film
   showreel: {
     label: "Showreel",

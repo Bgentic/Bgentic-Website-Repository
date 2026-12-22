@@ -170,7 +170,8 @@
   }
   .vtile:is([data-scene="stay"], [data-scene="plain"]) {
     --b-ink: #fbf7f3;
-    --b-body: #938f8c;
+    /* a step lighter than the navy bands' body (#938f8c): the tile's lit corner took that to 4.4:1 (this is 4.7:1) */
+    --b-body: #989491;
     color: #fbf7f3;
     background:
       var(--grain-dark),
@@ -2136,5 +2137,41 @@
     .logo-tile-mark {
       border: 1px solid CanvasText;
     }
+  }
+
+  /* ------------------------------------------------------------- the light theme */
+  /* No shadows in the light theme (styles/theme-light.css): each piece keeps its own edge and loses what it cast. */
+  :root[data-theme="light"] .vtile:is([data-scene="stay"], [data-scene="plain"]) {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.07),
+      inset 0 1px 0 rgb(255 255 255 / 0.1);
+  }
+  :root[data-theme="light"] .people-app {
+    box-shadow: inset 0 0 0 1px rgb(6 11 23 / 0.1);
+  }
+  :root[data-theme="light"] .show-screen {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  :root[data-theme="light"] .people-face {
+    box-shadow: 0 0 0 3px #fbf7f3;
+  }
+  :root[data-theme="light"] .story-founder {
+    box-shadow: var(--paper-edge);
+  }
+  :root[data-theme="light"] .story-badge {
+    box-shadow: inset 0 0 0 1px rgb(6 11 23 / 0.08);
+  }
+  :root[data-theme="light"] .team-photo {
+    box-shadow: none;
+  }
+  :root[data-theme="light"] .logo-tile-mark[data-on="dark"] {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.07),
+      inset 0 1px 0 rgb(255 255 255 / 0.1);
+  }
+  :root[data-theme="light"] .logo-tile-mark[data-on="light"] {
+    box-shadow: inset 0 0 0 1px rgb(6 11 23 / 0.08);
   }
 }

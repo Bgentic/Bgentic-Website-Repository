@@ -13,7 +13,8 @@
    Every other colour on the site is a mix of these:
    - navy lifted toward cream for raised surfaces on navy (#0c101c, #0f141f, #161a25)
    - navy tinted with blue for glows (#152c55, #112344)
-   - sand into navy for text on navy (#938F8C body, 6.1:1; #82807F quiet, 5.0:1)
+   - sand into navy for text on navy (#938F8C body, 6.1:1; #8E8C89 quiet, 5.9:1 on navy and 4.6:1 on the lightest
+     card; it was #82807F until 2026-12-22, which fell to 3.9:1 on the cards)
    - slate into navy for text on sand (#474650, 6.0:1) */
 :root {
   --navy: #060b17;
@@ -29,7 +30,7 @@
 :root[data-theme="dark"] {
   --b-ink: #fbf7f3;
   --b-body: #938F8C;
-  --b-slate: #82807F;
+  --b-slate: #8E8C89;
   --b-ground: #060b17;
   --b-column: #060b17;
   --b-surface: #0c101c;
@@ -63,10 +64,8 @@
   /* ------------------------------------------------------------- continuous corners */
   /* Apple's continuous curve. Browsers without corner-shape ignore it and keep the plain radius. */
   .sq,
-  .nav-pill,
-  .nav-pill::before,
-  .nav-item,
-  .nav-hl,
+  .nav-quiet,
+  .nav-row,
   .tile,
   .nav-sheet,
   .btn-primary,
@@ -133,170 +132,288 @@
     }
   }
 
-  /* ------------------------------------------------------------- navigation: a floating glass slab */
+  /* ------------------------------------------------------------- navigation: a glass bar */
+  /* The bar: a sheet of clear glass the full width of the screen, stuck to the top, to the measurements of
+     thefoundryengine.com's: 68px tall with a hairline at its foot; the links centred, small uppercase labels 36px apart; the actions 12px apart, a
+     30px round theme button, Log in and a 34px pill. The glass runs the full width; what's on it keeps to the page's
+     content column (.container-b), the logo on its left edge and Contact on its right.
+     The glass is Apple's recipe (blur 20px, saturation 180%) with less tint than theirs, so what passes under it shows
+     as colour and shape. What makes it read as a pane when the page behind is one flat tone is its light: a sheen that
+     falls from the top edge, a lit line along the top, a lit lip just above the dark hairline at its foot, and a soft
+     shade cast on the page. At the top of a page the tint is thin; once the page moves under it, it is as thick as the
+     labels need to clear 4.5:1 over the opposite tone (the navy app window in the light theme, the cream bands in the
+     dark one). The values are per theme (here the dark one; theme-light.css re-points them). */
   .nav-shell {
+    --nav-radius: 20px;
+    --glass-fill: rgb(12 18 34 / 0.34);
+    --glass-fill-on: rgb(10 15 29 / 0.62);
+    --glass-solid: color-mix(in srgb, var(--b-surface) 94%, transparent);
+    --glass-sheen: linear-gradient(180deg, rgb(148 178 232 / 0.13), rgb(148 178 232 / 0.03) 70%);
+    --glass-edge: rgb(0 0 0 / 0.5);
+    --glass-rim: rgb(255 255 255 / 0.12);
+    --glass-lip: rgb(255 255 255 / 0.13);
+    --glass-shade: rgb(0 0 0 / 0.28);
+    --nav-label: color-mix(in srgb, var(--b-ink) 70%, transparent);
+    --nav-pill-edge: rgb(251 247 243 / 0.26);
+    --nav-cta: rgb(59 130 246 / 0.36);
+    --nav-cta-on: rgb(59 130 246 / 0.5);
+    --nav-hairline: var(--b-hairline);
+    --nav-well: color-mix(in srgb, var(--b-ink) 5%, transparent);
+    --nav-well-on: color-mix(in srgb, var(--b-ink) 12%, transparent);
+    --nav-sheet: var(--b-surface);
+    --nav-sheet-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+    --nav-scrim: rgb(0 0 0 / 0.5);
     position: fixed;
-    inset: 1rem 0 auto 0;
+    inset: 0 0 auto 0;
     z-index: 60;
-    display: flex;
-    justify-content: center;
-    padding-inline: var(--gutter);
-    pointer-events: none;
-  }
-  .nav-pill {
-    pointer-events: auto;
-    position: relative;
-    view-transition-name: site-nav;
-    width: min(100%, 56rem);
-    height: 3.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0 0.5rem 0 1.375rem;
-    border-radius: 20px;
+    height: var(--header-h);
     color: var(--b-ink);
   }
-  /* Centred, the pill's left edge fell on a half pixel whenever the space either side was odd (any odd-width window),
-     and the logo and labels inside it were drawn between pixels, soft. Where the browser can round in CSS, the pill
-     is placed by a left margin rounded down to a whole pixel instead, so everything in it sits on the pixel grid. */
-  @supports (width: round(down, 1.5px, 1px)) {
-    .nav-shell {
-      justify-content: flex-start;
-      padding-inline: round(var(--gutter), 1px);
-    }
-    .nav-pill {
-      margin-left: round(down, calc((100% - min(100%, 56rem)) / 2), 1px);
+  /* Lifted out of the page change (see "page transitions") only while one runs: a named element is a backdrop root,
+     so named all the time the glass's blur had nothing behind it to sample. (:where keeps it below the team profiles'
+     rule that leaves the bar in place.) While it is lifted out its blur has nothing to sample, so it takes the
+     thicker tint for those moments. */
+  :where(:root:active-view-transition) .nav-shell {
+    view-transition-name: site-nav;
+  }
+  /* The links are centred on the window; where there isn't room for that (just above 1024px) the actions keep theirs and
+     the links move over. Below 1024px the links move into the sheet and the bar keeps the logo and the actions. */
+  .nav-bar {
+    /* the content column's own edges, never less than 24px from the window's */
+    --nav-pad: max(1.5rem, var(--gutter), (100% - var(--container)) / 2);
+    position: relative;
+    height: 100%;
+    padding-inline: var(--nav-pad);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  @media (min-width: 1024px) {
+    .nav-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.5rem;
     }
   }
-  /* the wordmark, inline (components/site/logo.tsx): 26px tall, its width from its own proportions */
+  /* The glass is a pseudo-element under the bar's contents, not the bar itself: an element with a backdrop-filter
+     becomes the backdrop root and the containing block for everything inside it. It is the only blurred surface: the
+     sheet and the scrim are solid. */
+  .nav-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-bottom: 1px solid var(--glass-edge);
+    background-color: var(--glass-fill);
+    background-image: var(--glass-sheen);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim),
+      inset 0 -1px 0 var(--glass-lip);
+    transition: background-color 200ms var(--ease-out);
+  }
+  .nav-shell:is([data-scrolled], [data-open]) .nav-bar::before,
+  :where(:root:active-view-transition) .nav-bar::before {
+    background-color: var(--glass-fill-on);
+  }
+  /* the shade it casts, a gradient rather than a box-shadow, whose blur thins out towards the sides of the screen */
+  .nav-bar::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: -1;
+    height: 1.5rem;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--glass-shade), transparent);
+    mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.35) 40%, transparent);
+  }
+  /* where the browser can't blur, a near-solid tint keeps the labels readable */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav-bar::before,
+    .nav-shell:is([data-scrolled], [data-open]) .nav-bar::before {
+      background-color: var(--glass-solid);
+    }
+  }
+  /* more contrast asked for: a solid tint and a stronger line */
+  @media (prefers-contrast: more) {
+    .nav-bar::before,
+    .nav-shell:is([data-scrolled], [data-open]) .nav-bar::before {
+      background-color: var(--b-surface);
+      border-color: color-mix(in srgb, var(--b-ink) 40%, transparent);
+    }
+  }
+  @media (forced-colors: active) {
+    .nav-bar::before {
+      background: Canvas;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    .nav-bar::after {
+      display: none;
+    }
+    .nav-toggle,
+    .nav-cta {
+      border: 1px solid;
+    }
+  }
+  .nav-home {
+    justify-self: start;
+    flex: none;
+    margin: -0.25rem;
+    padding: 0.25rem;
+    border-radius: 10px;
+  }
+  /* the wordmark, inline (components/site/logo.tsx): 30px tall, its width from its own proportions */
   .nav-logo {
     display: block;
-    height: 1.625rem;
+    height: 1.875rem;
     width: auto;
     aspect-ratio: 90.9 / 34.59;
   }
-  /* The glass sits on a pseudo-element, not the pill: an element with a backdrop-filter becomes the backdrop root
-     for everything inside it, and the phone sheet would then blur only the pill, not the page. */
-  .nav-pill::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: var(--grain), linear-gradient(180deg, rgb(17 22 33 / 0.64), rgb(6 11 23 / 0.58));
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    backdrop-filter: blur(20px) saturate(150%);
-    box-shadow:
-      var(--edge),
-      0 1px 1px rgb(0 0 0 / 0.35),
-      0 12px 32px -12px rgb(0 0 0 / 0.75);
-  }
-  /* once the page moves under it the pill is near-solid navy, so it stays navy over the cream and sand bands too
-     (at three-quarters it took on their colour and read as grey), with a softer, navy shadow that sits on paper */
-  .nav-pill[data-scrolled]::before {
-    background: var(--grain), linear-gradient(180deg, rgb(17 22 33 / 0.95), rgb(6 11 23 / 0.93));
-    box-shadow:
-      var(--edge),
-      0 1px 1px rgb(6 11 23 / 0.3),
-      0 14px 32px -14px rgb(6 11 23 / 0.55);
-  }
   .nav-list {
-    position: relative;
     display: flex;
     align-items: center;
+    gap: clamp(1.5rem, 2.82vw, 2.25rem);
   }
+  /* The bar's one type style, shared by the links, Log in, Contact and the phone sheet: small, spaced capitals (set in
+     CSS, so the words stay words to a screen reader), never breaking onto a second line. */
+  .nav-item,
+  .nav-cta,
+  .nav-row {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  /* The links and Log in: muted, full strength under the pointer and on the page you're on (from the moment you click
+     its link). Each is a little larger than its word, to be easier to hit; the gaps are measured between the words. */
   .nav-item {
     position: relative;
-    z-index: 1;
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    height: 2.25rem;
-    padding-inline: 0.875rem;
-    border-radius: 12px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: -0.006em;
-    color: var(--b-body);
-    transition:
-      color 200ms var(--ease-out),
-      scale 160ms var(--ease-out);
+    height: 2.125rem;
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+    border-radius: 8px;
+    color: var(--nav-label);
+    transition: color 160ms var(--ease-out);
   }
-  .nav-item:hover,
-  .nav-item[data-active] {
-    color: var(--b-ink);
-  }
-  .nav-item:active {
-    scale: 0.97;
-  }
-  /* The highlight glides between items on a spring and fades when the pointer leaves the list. */
-  .nav-hl {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    height: 2.25rem;
-    margin-top: -1.125rem;
-    border-radius: 12px;
-    background: rgb(255 255 255 / 0.06);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      transform 340ms var(--ease-spring),
-      width 340ms var(--ease-spring),
-      opacity 180ms var(--ease-out);
-  }
-  .nav-hl[data-instant] {
-    transition: opacity 180ms var(--ease-out);
-  }
-  /* The capsule on the page you're on: a frosted step brighter than the pointer's highlight, lit along its top edge
-     and resting on a soft shadow. It glides to a clicked item on the settle spring the moment you click (340ms, a
-     compositor animation of transform run from the header's script, so it stays smooth while the next page is
-     built); arriving from nowhere (leaving the home page) it fades and grows in where it lands; as a page loads it
-     is simply there.
-     Until the script has placed it, the current item draws the same capsule itself, so the server's HTML shows it
-     from the first paint and nothing pops in when the page wakes up. */
-  .nav-sel,
-  .nav-item[data-active]::before {
-    border-radius: 12px;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.055));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.13),
-      inset 0 0 0 1px rgb(255 255 255 / 0.05),
-      0 1px 2px rgb(0 0 0 / 0.35),
-      0 6px 14px -8px rgb(0 0 0 / 0.6);
-    pointer-events: none;
-  }
-  .nav-item[data-active]::before {
+  /* A thin line under the word, for the link you point at and the page you're on: once the page has scrolled the labels
+     are all at full strength, so colour alone can't say it. It is as wide as the word (the tracking after the last
+     letter is taken off), and a border, so it shows in forced colours. */
+  .nav-item::after {
     content: "";
     position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-  nav:has(> .nav-sel[data-on]) .nav-item::before {
-    content: none;
-  }
-  .nav-sel {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    height: 2.25rem;
-    margin-top: -1.125rem;
+    inset: auto calc(0.5rem + 0.1em) 0.3125rem 0.5rem;
+    border-bottom: 1px solid;
     opacity: 0;
-    scale: 0.94;
-    transition:
-      opacity 220ms var(--ease-out),
-      scale 320ms var(--ease-spring);
+    pointer-events: none;
+    transition: opacity 160ms var(--ease-out);
   }
-  .nav-sel[data-on] {
+  .nav-item[data-active]::after {
     opacity: 1;
-    scale: 1;
   }
-  .nav-sel[data-still] {
-    transition: none;
+  .nav-item[data-active],
+  .nav-item:active,
+  /* and all of them once the page moves under the bar: muted, they fell to 3.3:1 over the opposite tone */
+  .nav-shell[data-scrolled] .nav-item {
+    color: var(--b-ink);
   }
-
+  @media (hover: hover) and (pointer: fine) {
+    .nav-item:hover {
+      color: var(--b-ink);
+    }
+    .nav-item:hover::after {
+      opacity: 1;
+    }
+  }
+  /* the menu button, below 1024px */
+  .nav-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--b-ink);
+    transition:
+      background-color 160ms var(--ease-out),
+      scale 160ms var(--ease-out);
+  }
+  .nav-quiet:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-quiet:hover {
+      background-color: var(--nav-well);
+    }
+  }
+  .nav-end {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+  /* The two buttons, fully round. The theme switch is a 30px outline round a sun or a moon; Contact, 34px tall, is the
+     bar's one filled button, in a soft tint of the brand blue: the page's loud button is the hero's.
+     Below 640px Contact joins the bar once the page has moved (the hero's own button is in reach at the top, and the
+     open sheet has its own), fading in; on a touch screen it's as tall as the menu button beside it. */
+  .nav-toggle,
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border-radius: 999px;
+    user-select: none;
+    color: var(--b-ink);
+  }
+  .nav-toggle {
+    width: 1.875rem;
+    height: 1.875rem;
+    box-shadow: inset 0 0 0 1px var(--nav-pill-edge);
+    transition:
+      background-color 160ms var(--ease-out),
+      scale 160ms var(--ease-out);
+  }
+  .nav-toggle:active {
+    scale: 0.97;
+  }
+  .nav-cta {
+    height: 2.125rem;
+    /* the tracking after the last letter would push the word off centre */
+    padding-inline: calc(1.25rem + 0.1em) 1.25rem;
+    font-weight: 600;
+    background: var(--nav-cta);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-toggle:hover {
+      background-color: var(--nav-well);
+    }
+    .nav-cta:hover {
+      background: var(--nav-cta-on);
+    }
+  }
+  /* below 1024px the menu icon, not its 44px button, ends on the column */
+  .nav-end > .size-11 {
+    margin-right: -0.75rem;
+  }
+  @media (max-width: 639px) {
+    .nav-cta {
+      transition: opacity 160ms var(--ease-out);
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+  @media (pointer: coarse) and (max-width: 1023px) {
+    .nav-shell .nav-cta {
+      min-height: 2.75rem;
+    }
+  }
   .tile {
     display: grid;
     place-items: center;
@@ -308,24 +425,83 @@
     background: linear-gradient(180deg, rgb(59 130 246 / 0.1), rgb(59 130 246 / 0.03));
     box-shadow: var(--edge);
   }
+  /* The phone and tablet sheet: solid, so nothing on the page shows through its labels, but cut from the same glass
+     as the bar: the same 1px edge, the same light along its top edge, the same corner, and a soft shadow, over a
+     scrim that dims the page (a tap on it closes the sheet). It drops in from the bar on the settle curve, 8px below
+     it. On phones it is the bar's width; from 640px, where six short rows would leave it mostly empty, it is a 22rem
+     card under the menu button and grows from there. Rows are 48px tall; the theme switch and Log in sit under a
+     hairline, and below 640px Contact is the sheet's last item, the filled button. */
   .nav-sheet {
     position: absolute;
     top: calc(100% + 0.5rem);
-    inset-inline: 0;
+    inset-inline: var(--nav-pad);
     padding: 0.5rem;
-    border-radius: 24px;
-    background: var(--grain), linear-gradient(180deg, rgb(17 22 33 / 0.9), rgb(6 11 23 / 0.94));
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--nav-radius);
+    background: var(--grain), var(--nav-sheet);
     box-shadow:
-      var(--edge),
-      0 28px 64px -24px rgb(0 0 0 / 0.9);
+      inset 0 1px 0 var(--glass-rim),
+      var(--nav-sheet-shadow);
     transform-origin: 50% 0;
     transition:
-      transform 300ms var(--ease-settle),
+      transform 260ms var(--ease-settle),
       opacity 200ms var(--ease-out);
     @starting-style {
-      transform: translateY(-6px) scale(0.98);
+      transform: translateY(-4px) scale(0.99);
+      opacity: 0;
+    }
+  }
+  @media (min-width: 640px) {
+    .nav-sheet {
+      left: auto;
+      width: min(22rem, 100% - 2 * var(--nav-pad));
+      transform-origin: calc(100% - 1.75rem) 0;
+    }
+  }
+  .nav-sheet-foot {
+    margin-top: 0.375rem;
+    padding-top: 0.375rem;
+    border-top: 1px solid var(--nav-hairline);
+  }
+  .nav-sheet-cta {
+    margin-top: 0.5rem;
+  }
+  .nav-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: 0.75rem; /* a step up from the bar's 11px: these are read at arm's length and tapped */
+    text-align: left;
+    color: var(--b-ink);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .nav-row:active {
+    background-color: var(--nav-well);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-row:hover {
+      background-color: var(--nav-well);
+    }
+  }
+  .nav-row[aria-current="page"] {
+    background-color: var(--nav-well-on);
+  }
+  /* while the sheet is open the page under it holds still (the header also makes it inert) */
+  html[data-nav-open] {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  .nav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: auto;
+    background: var(--nav-scrim);
+    transition: opacity 200ms var(--ease-out);
+    @starting-style {
       opacity: 0;
     }
   }
@@ -607,8 +783,8 @@
   .paper :is(.dash-card, .eng, .step-node, .plan-island, .showcase-card) {
     --b-ink: #fbf7f3;
     --b-body: #938F8C;
-    --b-slate: #82807F;
-    --b-faint: #82807F;
+    --b-slate: #8E8C89;
+    --b-faint: #8E8C89;
     --b-accent-text: #3b82f6;
     --b-surface: #0c101c;
     --edge: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.07);
@@ -709,7 +885,7 @@
   }
   /* The hero's column sits further in from the edges than the rest of the page. */
   .hero-x .container-b {
-    width: min(100% - 2 * clamp(1.25rem, 6vw, 5.5rem), 68rem);
+    width: min(100% - 2 * var(--hero-gutter), var(--hero-col));
   }
   /* The kinetic grid: the lowest layer, across the whole hero, faded under the nav, at the foot and at the sides.
      It's lit by the orb (kinetic-grid.tsx), so it's brightest there and dark at the edges. */
@@ -2755,9 +2931,10 @@
     }
   }
 
-  /* ------------------------------------------------------------- /clients */
-  /* the gallery opens the page: clear the floating header the way .hero does */
-  .clients-page {
+  /* ------------------------------------------------------------- /case-studies (was /clients) */
+  /* the gallery opens the page: clear the floating header the way .hero does (with .section's weight added: alone,
+     .section's own padding in globals.css won, and on a phone the heading sat flush under the menu bar) */
+  .section.clients-page {
     padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5rem));
   }
   /* The staggered client carousel (components/ui/stagger-testimonials.tsx) reads shadcn's tokens; on the sand band
@@ -5589,21 +5766,35 @@
 
   /* ------------------------------------------------------------- reduced motion and transparency */
   @media (prefers-reduced-transparency: reduce) {
-    .nav-pill::before,
-    .nav-sheet,
     .btn-glass,
     .side-panel {
       background: var(--b-surface);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
+    /* the glass turns solid: the raised surface, the edge and the rim stay */
+    .nav-bar::before,
+    .nav-shell:is([data-scrolled], [data-open]) .nav-bar::before {
+      background-color: var(--b-surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .nav-item:active {
+    .nav-toggle:active,
+    .nav-quiet:active {
       scale: none;
     }
-    .nav-hl,
-    .nav-sel,
+    /* the sheet fades in where it is, without the drop */
+    .nav-sheet {
+      @starting-style {
+        transform: none;
+      }
+    }
+    .nav-bar::before,
+    .nav-item,
+    .nav-item::after,
+    .nav-toggle,
     .btn-spring,
     .svc,
     .svc .go {

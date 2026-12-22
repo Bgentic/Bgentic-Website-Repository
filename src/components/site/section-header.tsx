@@ -3,9 +3,11 @@ import { cn } from "@/lib/utils"
 
 // The editorial section header: the heading holds the left of the grid, its intro answers it on the right and
 // sits on the heading's baseline (`align="center"` centres the intro on the heading instead). Stacks on narrow
-// screens.
+// screens. `eyebrow` names the section over its heading, in the hero's eyebrow (a hairline of light, then small
+// capitals; .hero-eyebrow in depth.css).
 export function SectionHeader({
   id,
+  eyebrow,
   title,
   intro,
   children,
@@ -14,6 +16,7 @@ export function SectionHeader({
   as: Heading = "h2",
 }: {
   id: string
+  eyebrow?: string
   title: string
   intro?: string
   children?: React.ReactNode
@@ -30,9 +33,21 @@ export function SectionHeader({
         className,
       )}
     >
-      <Heading id={id} className={cn(Heading === "h1" ? "t-h1" : "t-h2", "md:col-span-6")}>
-        {title}
-      </Heading>
+      {eyebrow ? (
+        <div className="md:col-span-6">
+          <p className="hero-eyebrow">
+            <span className="hero-eyebrow-rule" aria-hidden="true" />
+            {eyebrow}
+          </p>
+          <Heading id={id} className={cn(Heading === "h1" ? "t-h1" : "t-h2", "mt-5")}>
+            {title}
+          </Heading>
+        </div>
+      ) : (
+        <Heading id={id} className={cn(Heading === "h1" ? "t-h1" : "t-h2", "md:col-span-6")}>
+          {title}
+        </Heading>
+      )}
       {(intro || children) && (
         <div className="md:col-span-5 md:col-start-8">
           {intro && <p className="t-lede">{intro}</p>}

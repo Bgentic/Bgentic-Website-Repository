@@ -6,7 +6,7 @@ The plan is in [docs/redesign-plan.md](docs/redesign-plan.md). Product context i
 **Status:** the full initial structure.
 - The home page has 8 sections.
 - Services has an index plus six service pages.
-- Clients, Pricing and Contact are built.
+- Case Studies (was Clients; `/clients` redirects there), Pricing and Contact are built.
 - The service demos, the CRM webhook and the redirects for legacy routes come next.
 
 ## Run it
@@ -28,7 +28,7 @@ npm run lint
 | `src/components/ui/live-desk.tsx` | The hero's live desk, built on 21st.dev `dhxwhy/live-notification-feed`. |
 | `src/components/home/*` | The home sections, shared with the subpages. |
 | `src/components/site/*` | Header, footer, section headers, FAQ, contact form. |
-| `src/app/{services,clients,pricing,contact}` | The subpages. `services/[slug]` renders all six from one template. |
+| `src/app/{services,case-studies,pricing,contact}` | The subpages. `services/[slug]` renders all six from one template. |
 
 ## Rules the build keeps
 

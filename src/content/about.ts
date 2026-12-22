@@ -123,7 +123,7 @@ export type AboutPage = {
   clients: {
     eyebrow: string
     title: string
-    /** the clients shown, in this order, by their slug in content/clients.ts. Each links to its card on /clients. */
+    /** the clients shown, in this order, by their slug in content/clients.ts. Each links to its card on /case-studies. */
     slugs: string[]
     more: Action
   }
@@ -371,10 +371,10 @@ export const aboutPage: AboutPage = {
 
   // ---------------------------------------------------------------- the clients
   clients: {
-    eyebrow: "Clients",
+    eyebrow: "Case studies",
     title: "The businesses we run systems for",
     slugs: ["sydney-pink-slips", "npp-traffic-solutions", "we-are-art", "sventy8-events"],
-    more: { label: "See our clients", href: "/clients" },
+    more: { label: "See the case studies", href: "/case-studies" },
   },
 
   // ---------------------------------------------------------------- the close

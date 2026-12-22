@@ -9,7 +9,7 @@
 3. Founded: June 2026
 4. Contact: info@bgentic.io, +61 485 080 943, https://www.bgentic.io/contact
 5. ABN: 27 699 335 754
-6. Referral reward: anyone can refer a business. If it becomes a client and pays its deposit, the referrer gets a $250 universal gift card by email: https://www.bgentic.io/referral
+6. Referral reward: anyone can refer a business. If it signs up as a client, the referrer gets a $250 gift card by email within a week: https://www.bgentic.io/referral
 
 ## Services
 
@@ -28,7 +28,7 @@ Sydney Pink Slips, NPP Traffic Solutions, We Are Art, Sventy8 Events
 
 - [Services](https://www.bgentic.io/services)
 - [Pricing](https://www.bgentic.io/pricing)
-- [Clients](https://www.bgentic.io/clients)
+- [Case Studies](https://www.bgentic.io/case-studies)
 - [About and founders](https://www.bgentic.io/about)
 - [Blog](https://www.bgentic.io/blog)
 - [AI automation for mechanics and tradies](https://www.bgentic.io/blog/ai-automation-for-mechanics-and-tradies)

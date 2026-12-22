@@ -1,4 +1,4 @@
-// The /clients carousel: one card per real client, with the client's own logo (from their site). Until a client has
+// The /case-studies carousel: one card per real client, with the client's own logo (from their site). Until a client has
 // approved a quote, the card says in our own voice what Bgentic built and runs for them (SAYS, below), grounded in
 // clients.ts, so every claim on it is a fact. Never put words in a client's mouth: a quote goes in APPROVED only once
 // that client has signed off its exact wording in writing (drafts to send them: docs/client-testimonial-drafts.md).

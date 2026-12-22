@@ -4,7 +4,7 @@
 const BASE = (process.env.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 const SITE = 'https://www.bgentic.io';
 const POSTS = ['ai-automation-for-mechanics-and-tradies', 'what-is-aeo', 'small-business-crm-australia'];
-const PAGES = ['/', '/services', '/clients', '/pricing', '/contact', '/terms', '/privacy', '/about', '/blog', '/referral', ...POSTS.map((s) => `/blog/${s}`)];
+const PAGES = ['/', '/services', '/case-studies', '/pricing', '/contact', '/terms', '/privacy', '/about', '/blog', '/referral', ...POSTS.map((s) => `/blog/${s}`)];
 const DRAFTS = [
   '/blog/ai-receptionist-handover',
   '/blog/missed-call-text-back',
@@ -248,6 +248,15 @@ for (const p of DRAFTS) if (ll.text.includes(p)) fail('llms.txt', `lists draft $
 if (!ll.text.includes('Founded: June 2026')) fail('llms.txt', 'should say "Founded: June 2026"');
 if (!ll.text.includes('+61 485 080 943')) fail('llms.txt', 'should list +61 485 080 943');
 
+console.log('\nRedirects');
+// "Clients" became "Case Studies" (2026-12-22): the old address must answer with a permanent redirect
+for (const [from, to] of [['/clients', '/case-studies']]) {
+  const res = await fetch(BASE + from, { redirect: 'manual' }).catch(() => null);
+  const loc = (res?.headers.get('location') || '').replace(/^https?:\/\/[^/]+/, '');
+  if (res?.status === 308 && loc === to) ok(from, `308 → ${to}`);
+  else fail(from, `want 308 → ${to}, got ${res?.status} → ${loc || '(none)'}`);
+}
+
 console.log('\nDrafts');
 for (const p of DRAFTS) {
   const r = await get(p);
@@ -297,7 +306,7 @@ const required = [
   ['/blog/small-business-crm-australia', '/blog/ai-automation-for-mechanics-and-tradies'],
   ['/blog/small-business-crm-australia', '/blog/what-is-aeo'],
   ['/blog/small-business-crm-australia', '/contact'],
-  ['/clients', '/blog/ai-automation-for-mechanics-and-tradies#a-real-example-sydney-pink-slips'],
+  ['/case-studies', '/blog/ai-automation-for-mechanics-and-tradies#a-real-example-sydney-pink-slips'],
   ['/services', '/blog/ai-automation-for-mechanics-and-tradies'],
   ['/services', '/blog/what-is-aeo'],
   ['/services', '/blog/small-business-crm-australia'],

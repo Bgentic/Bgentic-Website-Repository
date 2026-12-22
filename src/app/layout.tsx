@@ -7,6 +7,7 @@ import { homeMeta } from "@/content/home"
 import { getPublishedPosts } from "@/lib/blog"
 import { organizationSchema } from "@/lib/schema"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
+import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme"
 import "./globals.css"
 
 // Inter carries the text, as on the Deal Desk and the proposals. Geist sets the display: a lighter, more engineered
@@ -52,10 +53,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark",
   viewportFit: "cover",
-  themeColor: "#0f1217",
+  themeColor: THEME_COLOR.dark,
 }
 
-// The site is dark only: the theme is set in the markup, so there is nothing to detect and nothing to flash.
+// Dark is the default and what the server renders (data-theme="dark"); a visitor who chose light (the toggle in the
+// menu bar, components/site/theme-toggle.tsx) has it put on <html> by the script in <head> while the page is parsed,
+// before anything paints, so the wrong theme never flashes and every page stays static (lib/theme.ts).
+// suppressHydrationWarning: that script may have changed data-theme before React wakes up, and the DOM should win.
 // The root's view-transition-name is the browser's own default, written inline because React otherwise switches the
 // root out of a transition whose only named change is inside a ViewTransition (app/template.tsx's marker), and the
 // page change animates the root snapshot (styles/depth.css, "page transitions"). Scrolling within a page is smooth
@@ -73,7 +77,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${geist.variable}`}
       style={{ viewTransitionName: "root" }}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

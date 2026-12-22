@@ -21,6 +21,14 @@ colors:
   signal-success: "#45cf92"
   signal-warn: "#f2b544"
   signal-danger: "#f0787c"
+  # the light theme (2026-12-22): warm paper tinted from the brand, no shadows (but the menu bar's); text quiet is slate
+  light-page: "#f8f4ef"
+  light-band: "#f1ece5"
+  light-band-deep: "#e9e3da"
+  light-card: "#fcfaf7"
+  light-ink: "#0f172a"
+  light-body: "#403e47"
+  light-link: "#2457b5"
 typography:
   display:
     fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
@@ -68,12 +76,13 @@ rounded:
   md: "9.6px"
   lg: "12px"
   xl: "16.8px"
+  sheet: "20px" # the phone menu, a continuous corner
   pill: "999px"
 spacing:
   gutter: "clamp(1rem, 4vw, 2.5rem)"
   container: "72rem"
   container-wide: "80rem"
-  header: "4rem"
+  header: "4.25rem"
   grid-cell: "64px"
   stack-sm: "0.75rem"
   stack-md: "1.5rem"
@@ -109,6 +118,30 @@ components:
   icon-tile-on-paper:
     backgroundColor: "rgba(59, 130, 246, 0.07)"
     textColor: "{colors.light-blue}"
+  button-primary-light:
+    backgroundColor: "{colors.light-ink}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.lg}"
+    height: "44px"
+    padding: "0 20px"
+  button-outline-light:
+    backgroundColor: "transparent"
+    textColor: "{colors.light-ink}"
+    rounded: "{rounded.lg}"
+    height: "44px"
+    padding: "0 20px"
+  card-light:
+    backgroundColor: "{colors.light-card}"
+    textColor: "{colors.light-body}"
+  menu-bar:
+    backgroundColor: "rgba(12, 18, 34, 0.34)" # 62% once the page moves under it; blur(20px) saturate(180%), a sheen over it
+    textColor: "{colors.cream}"
+    height: "68px" # the full width of the screen, no corners
+    padding: "0 clamp(1.25rem, 6vw, 3rem)" # from the window's edges
+  menu-bar-light:
+    backgroundColor: "rgba(252, 250, 247, 0.36)" # 45% once the page moves under it
+    textColor: "{colors.light-ink}"
+    height: "68px"
 ---
 
 # Design System: Bgentic
@@ -121,6 +154,8 @@ The site is a dark instrument room lit from one source. A deep navy field holds 
 
 Below the hero the page alternates between two materials (2026-11, from the brand guidelines). Navy carries the product: the app, the film, the clients and the close. Warm paper carries the story between them: cream for the four leaks, how we work and pricing, sand for the services. Each band is one material, so the change between them reads as turning a page rather than a change of site. Depth comes from light (a radial glow, a lit top edge, a navy shadow under paper), never from neon or saturated colour. The palette is pinned by the brand: navy, light blue, cream, slate and sand. Do not invent colours; mix these.
 
+The light theme (the visitor's choice; dark stays the default) is the same page on warm paper rather than a white screen (2026-12-22, after thefoundryengine.com's method, not its colours). Every neutral is tinted from the brand's cream, sand, navy and slate: an off-white page, a slightly deeper tone for alternate bands, cards a step lighter than the band they sit on, a navy ink, one muted blue. Sections part by a small change of tone and surfaces by a faint hairline; nothing casts a shadow. The product still shows through in navy: the app window, the film, the plan's slab, the engineering strip.
+
 Density is low and rhythmic: one idea per viewport on the stage, generous fluid padding, measures held to 34–46ch.
 
 **Key Characteristics:**
@@ -129,7 +164,7 @@ Density is low and rhythmic: one idea per viewport on the stage, generous fluid 
 - Inter Variable at every size, optical sizing on, display weights at 640 with negative tracking.
 - Pill buttons; exactly one filled accent action per view.
 - Motion is native scroll, sticky pins, CSS scroll timelines and one critically damped spring. No animation library.
-- Light and dark themes switch by token, not by second stylesheet.
+- Light and dark themes switch by token, not by second stylesheet. The light theme is warm paper with no shadows: tone steps and hairlines only. The one exception is the menu bar, a pane of glass that casts one soft shade, and the sheet that drops from it.
 
 ## Colors
 
@@ -150,6 +185,18 @@ The Bgentic brand palette, exactly as the brand guidelines give it (2026-11). Na
 - **Slate on sand** (slate-on-sand #474650): slate deepened with navy for body copy on sand (6.0:1); plain slate on sand is 4.4:1.
 - **Blue hover** (blue-hover #5692f6): the filled action's hover, the blue lifted toward cream.
 - White and black appear only as alphas for light and shadow: a lit top edge, a gloss, a shadow.
+
+### The light theme (2026-12-22)
+The light theme's ladder, in `src/styles/theme-light.css` (`:root[data-theme="light"]`, re-pointing the same tokens). No pure white ground and no blue-tinted white (the inherited #f4f6fa is gone).
+- **Page #F8F4EF** (light-page): the ground of every band that is navy in the dark theme. The browser's theme colour.
+- **Band #F1ECE5** (light-band): the alternate tone, the dark theme's cream bands (`.paper`). 1.07:1 against the page: a page turning, not a border.
+- **Deeper band #E9E3DA** (light-band-deep): the dark theme's sand bands (`.paper-sand`), a step deeper again (1.09:1 against the band), so a cream band beside a sand one still parts.
+- **Card #FCFAF7** (light-card): cards and raised surfaces, the phone sheet, the tint of the menu bar's glass, the footer's pills: a step lighter than whatever band they sit on, edged by a navy hairline at 7-8%.
+- **Ink #0F172A** (light-ink): headings and labels, the brand guidelines' navy (16.3:1 on the page, 14.0:1 on the deeper band), and the primary button's fill.
+- **Body #403E47** (light-body): running text and the menu's links, slate taken toward navy (9.6:1 on the page, 8.2:1 on the deeper band).
+- **Quiet #5D5A63** (slate): notes, captions, meta (6.2:1 on the page, 5.3:1 on the deeper band).
+- **Link #2457B5** (light-link): text in the accent: links, the coloured phrase's start (6.2:1 on the page, 5.3:1 on the deeper band). The light blue #3B82F6 stays for marks, fills and the focus ring (3.4:1 on the page); on the deeper band the focus ring is the link blue.
+- **Lines:** navy at 8% for hairlines, 12% for dividers, 18% for the outline button's edge; form fields take a solid warm border, #857F77 (3.8:1 on a card, WCAG's 3:1 for controls).
 
 ### Signal colours
 - **Success, warning, danger** (signal-success, signal-warn, signal-danger): the only colours outside the palette, and only ever a status, such as Paid, Overdue or Live, as a small mark or pill beside its words. Never decoration.
@@ -187,7 +234,7 @@ The Bgentic brand palette, exactly as the brand guidelines give it (2026-11). Na
 
 ## Layout
 
-A single centred container, `min(100% - 2 * gutter, container)`, with a fluid gutter (16px to 40px) and a 72rem container that widens to 80rem at 1600px and up. The fixed header is 4rem tall, and anchors scroll-pad by the header plus 1rem.
+A single centred container, `min(100% - 2 * gutter, container)`, with a fluid gutter (16px to 40px) and a 72rem container that widens to 80rem at 1600px and up. The fixed header is 4.25rem tall, and anchors scroll-pad by the header plus 1rem.
 
 The hero is a full viewport (at least 40rem) on a 12-column grid at 1024px and up: copy in columns 1–6, the orb's anchor in 7–12, 24px column gap. Below 1024px it is one column, copy first and the orb under it, and below 640px the hero actions go full width.
 
@@ -202,21 +249,25 @@ The spine rail sits fixed in the left gutter, vertically centred, from 1280px; b
 
 ## Elevation & Depth
 
-Depth is light, not lift. On the stage it comes from the navy gradient, a 48rem by 36rem radial glow behind the orb, the `screen`-blended canvas, and frosted glass where the header crosses the stage. On the light page it is the Deal Desk's layered shadows (a tight contact shadow under a soft ambient one) and, in the dark theme, lightness steps rather than shadow.
+Depth is light, not lift. On the stage it comes from the navy gradient, a 48rem by 36rem radial glow behind the orb, the `screen`-blended canvas, and the menu bar's glass, which floats over all of it. On the dark theme's paper bands it is a navy shadow under paper (a tight contact shadow under a soft ambient one); on navy, lightness steps rather than shadow.
+
+In the light theme (2026-12-22) there is no shadow at all. Sections part by tone (page, band, deeper band), cards by being a step lighter than their band and by a hairline, and the navy islands by being navy. Every shadow token is the empty shadow `0 0 #0000` (not `none`, so the lists that add an edge to it stay valid), the grain is off, and the pieces drawn on cards (the week's notes and invoices, the bento's panels, the case studies' devices, the services showcase, an article's cover, the footer's pills and marquee) keep their own edges and lose what they cast. The one exception is the menu bar, a pane of glass that casts one soft shade on the page below it (navy at 7%, fading over 24px, a gradient so it holds to the sides of the screen), and the phone sheet that drops from it (`0 24px 48px -28px` at 22%, over its scrim). The hero's orb is the same drawing inverted into ink, lifted in saturation (1.8) so its ribbons read as the brand's blue-slate rather than dusty grey, and held at 55%, so it is a soft mark, not a dark mass; a radial mask over the glass core's highlight (up and left of centre) fades the orb there, so the inverted highlight shows the paper instead of a grey thumbprint. The step discs on How we work are light: the ink on a blue-tinted disc with a blue hairline, ringed in the band's tone where the rail meets them.
 
 ### Shadow Vocabulary
 - **Action halo** (`inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(15 30 58 / 0.3), 0 10px 28px -10px rgb(43 111 230 / 0.7)`): the filled primary button only; the blue halo is what makes it the one lit thing in the view.
 - **Glass sheen** (`inset 0 1px 0 rgb(127 176 247 / 0.28)`): the glass button's top edge on the stage.
 - **Node glow** (`0 0 1.5rem -0.25rem rgb(43 111 230 / 0.55)` with a 1px sky-400 ring at 55%): a service icon once it is lit in 02.
-- **Card, lift, float, glass** (`--b-shadow-card`, `--b-shadow-lift`, `--b-shadow-float`, `--b-glass-shadow`): the inherited Deal Desk depth set for light-page surfaces.
-- **Frosted header** (`blur(16px) saturate(180%)` on the light page; navy at 74% with `blur(16px) saturate(160%)` over the stage): replaced by solid fills under reduced transparency.
+- **Card, lift, float, glass** (`--b-shadow-card`, `--b-shadow-lift`, `--b-shadow-float`, `--b-glass-shadow`): the inherited Deal Desk depth set; empty in the light theme.
+- **Menu bar glass** (2026-12-22): `blur(20px) saturate(180%)`, Apple's own recipe, under less tint than theirs, so the page shows through as colour and shape. On one flat tone it reads as a pane by its light: a sheen falling from the top edge, a lit line along the top, a lit lip just above the dark hairline at its foot, a soft shade below. Dark: navy at 34% (62% scrolled), sheen #94B2E8 13% to 3%, top line white 12%, lip white 13%, hairline black 50%. Light: cream at 36% (45% scrolled), sheen #FFFDFA 55% to 22% and the faintest blue (7%) at the foot, top line white 90%, lip white 60%, hairline navy 14%. Scrolled, the tint is as thick as the labels need for 4.5:1 over the opposite tone. 94% where the browser can't blur; solid under reduced transparency and when more contrast is asked for; Canvas in forced colours.
+
+**The Flat Paper Rule.** In the light theme nothing casts a shadow. If two things need parting, change the tone or add a hairline; if a surface needs to read as raised, make it a step lighter than its band. The menu bar and its sheet are the one exception: they sit over the page rather than in it, so they cast one soft shade each. Nothing else earns one.
 
 ### Named Rules
 **The One Light Rule.** On the stage, glow belongs to the orb, the primary action and lit service icons. Nothing else emits light.
 
 ## Shapes
 
-Round where the hand touches, square where the eye reads. Every action is a full pill (999px), and service icons sit in 44px circles with a 1px hairline. Sections, rows and the stage itself are unboxed: no cards on the stage, structure is carried by 1px hairlines (stage rules at 16% sky-400), the grid and alignment. The base radius for shadcn surfaces is 12px with a 7.2px, 9.6px and 16.8px scale around it. Focus is a 2px outline offset 3px: accent-blue on light, sky-400 inside the stage.
+Round where the hand touches, square where the eye reads. Every action is a full pill (999px), and service icons sit in 44px circles with a 1px hairline. Sections, rows and the stage itself are unboxed: no cards on the stage, structure is carried by 1px hairlines (stage rules at 16% sky-400), the grid and alignment. The base radius for shadcn surfaces is 12px with a 7.2px, 9.6px and 16.8px scale around it. Focus is a 2px outline offset 3px: accent-blue on light, sky-400 inside the stage. A field with an error takes the danger red edge in both themes (#D93A40 in light, 4.5:1 on the field).
 
 ## Components
 
@@ -227,11 +278,12 @@ Pills that press: the press answers in 120ms at 97% scale, hover and colour chan
 - **Glass on navy:** a 5% white fill, a 1px white edge and a lit top, cream label. The partner action on navy bands, and inside the navy islands on paper.
 - **Glass on paper:** a white-lit cream fill, a 1px navy edge at 14% and a navy shadow, navy label. The partner action on cream and sand bands.
 - **Quiet:** no fill, current colour; hover to a 6% current-colour wash. The theme toggle.
+- **In the light theme (2026-12-22):** the primary is navy (#0F172A, a faint lit top) with a cream label (16.8:1), flat, hovering a step lighter; its partner is an outline: transparent, a 1px navy edge at 18%, ink label, hover a 4% navy wash. Neither has a gloss or a shadow. Inside the navy islands the dark theme's buttons stay (light blue with a navy label, and clear glass).
 
 ### Navigation
-- **Header:** fixed, transparent at rest. Over the stage the type is white and the logo is the on-dark version; once anything scrolls under it the header takes the stage's navy, frosted. Over the light page it frosts in the toolbar white with a hairline. Links are 15px at 500, 86% opacity rising to full on hover. Colour and fill transitions run 220ms. On the right, the bar's one button is **Log in** (2026-11-12, replacing "Book a call", which the pages already ask for often): glass, small, with the log-in icon, to the client workspace at app.bgentic.io, same tab. In the phone sheet it's the filled button under the four pages.
-- **Selected capsule (2026-11-09, "lift and focus", chosen by the user):** the page you're on sits on a frosted capsule (a white 11%→5.5% gradient, a lit 1px top edge, a soft drop shadow), a step brighter than the pointer's hover highlight. Clicking an item sends the capsule there at once, before the page arrives: a 340ms glide on the settle spring, run as a compositor animation of transform (FLIP, the width carried by `scaleX`) so it stays smooth while the next page is built; a second click mid-glide carries on from where it is. From the home page (no capsule) it fades and grows in where it lands; going home it fades out in place; as a page loads it is simply there (the server's HTML draws it on the current item, so nothing pops in). Items give to 97% under the press. The phone sheet marks the current page with a fill.
-- **Page change: the sheet (2026-11-09, replacing the subtler "lift and focus" at the user's request):** like iOS presenting a sheet. The page you're leaving recedes, scaling to 92% and dimming to half brightness as its corners round to 28px, into a card on a dark ground (the navy mixed 45% toward black); the new page rides up from below the screen as a sheet, with rounded top corners, a lit 1px top edge and a shadow cast up onto the old page, and lands as its corners square off. Both run 720ms on the drawer curve (`--ease-drawer`), quick off the mark and a long friction-damped glide into place; the movement and dimming are compositor animations, the corners a separate small one. React's `<ViewTransition>` runs it (`app/template.tsx` marks each page); it animates the screen's root snapshot, so it costs the same however long the page is, and the header is lifted out and anchored above it (`view-transition-name: site-nav`). `<html>` carries `view-transition-name: root` inline, or React switches the root out. The hero's orb holds its frame while any view transition runs, so its grains don't compete with the transition for the GPU. Clicks pass through while it plays. Reduced motion: a 120ms / 180ms cross-fade, no movement; the capsule moves without gliding and items don't press.
+- **Menu bar (2026-12-22):** a sheet of clear glass the full width of the screen, stuck to the top, to the measurements of thefoundryengine.com's bar in our colours (see Menu bar glass under Elevation; `components/site/site-header.tsx`, styles in `depth.css`, "navigation: a glass bar"). 68px tall (`--header-h`), a hairline at its foot. The glass runs the full width; what is on it keeps to the page's content column (`--container`, never less than 24px from the window's edges), the logo, 30px tall, on its left edge and Contact on its right. The six links (Services, Case Studies, Pricing, About, Blog, Referrals) are centred on the window, 36px apart (closing to 29px at 1024px): 11px capitals at 500, tracked 0.1em, muted (the ink at 78% in light, cream at 70% in dark), full strength under the pointer and on the page you're on, from the moment its link is clicked, and all at full strength once the page has scrolled, since muted they fell to 3.3:1 over the opposite tone. A 1px line under the word, as wide as the word, marks the link under the pointer and the page you're on, at any scroll. No box behind them. On the right, 12px apart: the theme switch, a 30px outlined circle with a 16px icon for the theme you're in (a sun or a moon; its label and tooltip say what pressing it does); Log in, in the links' style; and **Contact**, the bar's one filled button, a 34px pill in the same capitals at 600, in a soft tint of the brand blue (light: #CFDEF8 with a navy label; dark: the blue at 36% with a cream label). The page's loud button is the hero's. Once the page moves under it, or the sheet opens, the tint thickens (200ms, `--ease-out`). The glass is the bar's `::before`, not the bar (a backdrop-filtered element is a backdrop root and a containing block), and the bar carries its `view-transition-name` only while a transition runs.
+- **Phone and tablet sheet (below 1024px):** the same items in the same order. The bar's capitals a step larger, 12px, since they're tapped. The six links as 48px rows, then under a hairline the theme switch as a row ("Light theme", a sun, and a switch that shows whether it's on) and Log in with its icon, then Contact as a full-width filled button below 640px (from 640px it stays in the bar; below 640px the bar shows it too once the page has moved past the top, fading in over 160ms, and hides it while the sheet is open). On a touch screen below 1024px the bar's Contact is 44px tall, level with the menu button. The sheet is solid, the theme's surface, so nothing on the page shows through its labels, with a 1px edge, light along its top edge and a 20px corner, 8px below the bar. On phones it is the column's width; from 640px it is a 22rem card under the menu button (six short rows would leave a full-width sheet mostly empty) and grows from there. It drops in on the settle curve (260ms, from 4px up at 99%), over a scrim that dims the page (black at 50% in dark; in light a warm veil of the body ink, #403E47 at 22%, since navy turned the cream grey). While it is open the page behind it (skip link, page, footer) is `inert` and doesn't scroll (`html[data-nav-open]`), so Tab stays in the bar and the sheet. A tap on the scrim, Escape or the button closes it, and Escape or the scrim puts focus back on the menu button; widening past 1024px closes it. The menu button is 44px.
+- **Page change: the sheet (2026-11-09, replacing the subtler "lift and focus" at the user's request):** like iOS presenting a sheet. The page you're leaving recedes, scaling to 92% and dimming to half brightness as its corners round to 28px, into a card on a dark ground (the navy mixed 45% toward black); the new page rides up from below the screen as a sheet, with rounded top corners, a lit 1px top edge and a shadow cast up onto the old page, and lands as its corners square off. Both run 720ms on the drawer curve (`--ease-drawer`), quick off the mark and a long friction-damped glide into place; the movement and dimming are compositor animations, the corners a separate small one. React's `<ViewTransition>` runs it (`app/template.tsx` marks each page); it animates the screen's root snapshot, so it costs the same however long the page is, and the header is lifted out and anchored above it (`view-transition-name: site-nav`). `<html>` carries `view-transition-name: root` inline, or React switches the root out. The hero's orb holds its frame while any view transition runs, so its grains don't compete with the transition for the GPU. Clicks pass through while it plays. Reduced motion: a 120ms / 180ms cross-fade, no movement; items don't press.
 - **Scrolling within a page:** smooth everywhere (`scroll-behavior: smooth` on `<html>`): anchors, the skip link, the logo on the home page and back to top. `<html data-scroll-behavior="smooth">` has Next.js set it aside while it moves to another page, so the new page starts at its top at once, behind the sheet. Back to the top (`lib/scroll-to-top.ts`), the same on every page: within a screen and a half it's the browser's smooth scroll; from further down (2026-11-09: 1.5 screens, lowered from 2.5 so the shorter pages, /contact on a laptop, glide too), where a real scroll would have to paint every section on the way and stutters, it's a glide: the screen you're on slides down and away while the top of the page comes down from above, joined edge to edge so it reads as one long scroll up (900ms on `cubic-bezier(0.6, 0, 0.2, 1)`, a 5px motion blur at full speed, a view transition with the header anchored). The tab of the page you're on (Services on /services, Contact on /contact, in the bar or the phone sheet) takes you back to that page's top the same way: the glide from far down, a smooth scroll nearer the top, never a reload or a snap (2026-11-09). The logo: far down any page (past the same screen and a half) it glides back to the top of that page, as back to top does; nearer the top it's the way home (from another page, the home page slides up as a sheet; on the home page, a smooth scroll to the hero). Reduced motion: every scroll is instant.
 - **Spine rail:** the page's numbered index, in the left gutter from 1280px. Each entry is a tabular two-digit number, a 12px tick and a label that slides in 4px. The current section steps up in colour and weight (sky-400 to white on the stage, slate to ink on light) and its tick lengthens; the others never fade below 4.5:1.
 
@@ -264,7 +316,7 @@ The four real clients as a product shoot.
 - **Below the studio:** the name (21px, 600), then a hairline and two facts: Trade and Runs on Bgentic, with 11px tracked labels. Then the glass "Visit site" action and the service chips, which link to their pages.
 - **No proof claims:** no quotes, logos or results.
 
-### Clients page (/clients)
+### Case Studies page (/case-studies, was /clients)
 - **Gallery:** the home page's client gallery opens the page (navy, full width). Its title becomes the h1, with the page's own longer intro.
 - **Client carousel:** "What we run for them.", on sand, recreated from 21st.dev @vaib215/stagger-testimonials (`stagger-testimonials.tsx`). There's one card per client, four in all.
   - **Cards:** square cards with the top-right corner cut, fanned across the band. Each has the client's logo on its own tile (navy or cream, to suit the logo), a "Runs on Bgentic" label and what we run for them (from `clients.ts`).
@@ -296,7 +348,7 @@ Every service lives on this one page; the per-service pages were folded into it 
   - **Tabs:** the service names under the card (CRM, Automations, Websites, SEO), the active one underlined by a navy line that fills while the carousel waits. It moves on every 6s while on screen, whether or not anyone clicks: picking a service restarts the count from it. The user asked for this, 2026-11-09, and removed the pause button. It holds only while keyboard focus is inside it, so someone tabbing through can read. Under reduced motion it never moves by itself.
   - **Smaller screens:** below 1024px, the card alone, the screen over the words.
   - **Screens** (`public/images/services/`): `crm.webp` (a lossless WebP of their PNG) and `automations.webp` were supplied by the user; `websites.jpg` is npptrafficsolutions.com.au, captured; `seo-sample.svg` is a designed sample.
-- **Navigation:** every item, Services included, is a plain link. There's no dropdown. Clicking one glides the selected capsule and lifts the new page in (see Navigation).
+- **Navigation:** every item, Services included, is a plain link. There's no dropdown. Clicking one lights it and lifts the new page in (see Navigation).
 - **Path:** five dark glass stops, one customer's path from search to reorder. From 1280px they sit in one row, joined by a fine light-blue line through their icons. A stop whose service is in the showcase links back up to it. Ecommerce's stop and the closing "AI consultancy sits behind all five" strip are where links to those two land.
 
 ### Contact (/contact)
@@ -330,6 +382,7 @@ The 21st.dev "cinematic" motion footer (`src/components/ui/motion-footer.tsx`), 
 - **Motion:** a giant BGENTIC and the heading ("Get your hours back.") rise in on a scrubbed GSAP ScrollTrigger. The pills lean toward a fine pointer.
 - **Content:** the two ways to start (book a call, see the plan), the six services, the other pages, the inbox, log in, the legal pages, and the company line with ACN and ABN.
 - **Bottom bar:** three columns from 768px, so the "Built and run in Sydney, NSW" badge is truly centred. The company line is on the left and back to top is on the right. Phones stack them.
+- **Light theme** (2026-12-22): flat. The pills are cards (#FCFAF7) with a navy hairline and no blur or shadow; the tilted marquee is a band of the alternate tone with no shadow under it; the heading runs from the ink into the body colour with no glow; there is no aurora (a blue haze on the cream read as a cool grey smudge).
 - **No credit line** (2026-11-10): the designer/developer credit was removed; nothing replaces it.
 - **Legal and plan links:** Terms of Service and Privacy Policy go to this site's own `/terms` and `/privacy`; "See the plan" goes to `/pricing` (it was "Start a free trial" until the trial was dropped, 2026-11-25).
 
@@ -372,7 +425,7 @@ Every word is in `content/about.ts`, and the people are in `content/team.ts`; st
      - **How it opens:** like the macOS Dock. The profile grows out of its card, from the card's own place and size, on a soft spring that runs a touch past and settles (`cubic-bezier(0.2, 0.9, 0.25, 1.12)`, 440ms), while the backdrop fades in (320ms) with a 6px blur; its words follow once the panel has nearly arrived. Closing shrinks it back into the card (380ms). Where the browser has view transitions, the card's photo and the profile's travel as one picture and the card's frame becomes the panel (the site's page transition is set aside for it, and the menu bar stays put); elsewhere the panel is measured and moved with transforms (FLIP). On phones the sheet rises on the same spring (460ms) and drops (360ms). While a profile is open its card's place stays empty. A click during the 0.4s move is ignored where it moves by view transition (Chrome holds back clicks while one runs).
      - **Its styles load after the page:** a profile is only seen once it's opened, so its styles (`styles/team-profile.css`, about 1.7KB) aren't in the stylesheet every page waits for. They load once the page has loaded and is idle, or as soon as a card is pointed at or focused; opening waits for them (4s at most, for a stalled network). A closed `<dialog>` is hidden by the browser, so nothing shows unstyled. The file is deliberately outside any cascade layer (adding a layered stylesheet makes Chrome restyle the whole page as it arrives); nothing else styles the profile, so keep utility classes off it.
      - **Anchors:** `#team` on the section and each card's id (`#bayan`, `#john`, ...) for the bylines, the story's founders and the Person schema, clear of the menu bar. Arriving by one rings the photo in light blue for 1.5s.
-  6. **Sand:** the clients (`clients-strip.tsx`), 80px above and below on desktop (68px on tablets, 56px on phones). Across the top, the eyebrow and heading (36 to 38px on desktop, 28px on phones, one line on desktop) on the left and "See our clients →" on the right, on the heading's last line; on phones it drops under the heading. Beneath, each client's logo on a tile of its own (navy or cream to suit the logo, as on /clients' feedback cards) with its name (14px) under it, linking to the client's card on /clients (`/clients#client-<slug>`): four equal tiles across the full width from 768px (104px tall from 1024px, 88px below), two by two on phones. A tile lifts a little on hover. Logos keep their proportions (`object-contain`), set in the middle of the tile with room around them.
+  6. **Sand:** the clients (`clients-strip.tsx`), 80px above and below on desktop (68px on tablets, 56px on phones). Across the top, the eyebrow and heading (36 to 38px on desktop, 28px on phones, one line on desktop) on the left and "See the case studies →" on the right, on the heading's last line; on phones it drops under the heading. Beneath, each client's logo on a tile of its own (navy or cream to suit the logo, as on /case-studies' feedback cards) with its name (14px) under it, linking to the client's card on /case-studies (`/case-studies#client-<slug>`): four equal tiles across the full width from 768px (104px tall from 1024px, 88px below), two by two on phones. A tile lifts a little on hover. Logos keep their proportions (`object-contain`), set in the middle of the tile with room around them.
   7. **Navy:** the close (`components/site/page-close.tsx`).
 - **Reduced motion:**
   - Nothing draws, drops, racks or rises; every scene is in its final state.
@@ -423,7 +476,8 @@ The InkOrbit sculpture: a fixed-size point cloud (2,800 core points and 16,000 g
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep exactly one filled light-blue action per view; its partner is glass, on navy or on paper.
+- **Do** keep exactly one filled light-blue action per view; its partner is glass, on navy or on paper. In the light theme the filled action is navy with a cream label and its partner an outline.
+- **Do** part light-theme sections by tone (page, band, deeper band) and surfaces by a hairline, with every colour from the light ladder.
 - **Do** alternate the bands (navy, then cream or sand) and keep each band one material; mark a new light band `.paper` (cream) or `.paper .paper-sand`.
 - **Do** verify every text pair at WCAG 2.2 AA: cream on navy 18.5:1, text-on-navy 6.1:1, light blue on navy 5.35:1, slate on cream 6.3:1, slate-on-sand 6.0:1, navy on light blue 5.35:1.
 - **Do** gate any travelling or pinned motion on `(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)`, in CSS first.
@@ -439,3 +493,4 @@ The InkOrbit sculpture: a fixed-size point cloud (2,800 core points and 16,000 g
 - **Don't** set light blue text on cream or sand (3.5:1 and 2.4:1), or white text on light blue (3.7:1).
 - **Don't** animate the h1 on load, or let anything that starts on its own move for more than 5 seconds.
 - **Don't** set display type in a second face; Inter Variable carries every level.
+- **Don't** use pure white or a blue-tinted white (#FFFFFF, #F4F6FA) as a light-theme ground, or give anything an outer shadow in the light theme (the menu bar and its sheet are the one exception).

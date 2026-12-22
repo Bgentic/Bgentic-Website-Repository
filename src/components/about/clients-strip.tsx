@@ -8,8 +8,8 @@ import { AboutHead } from "./about-head"
 
 // The clients, on sand. Across the top, the eyebrow and heading on the left and "See our clients" on the right (under
 // the heading on phones); beneath, each client's logo on a tile of its own (navy or cream to suit the logo, as on
-// /clients' feedback cards) with its name under it, linking to the client's card on /clients
-// (/clients#client-<slug>): four equal tiles across the full width from 768px, two by two below that. The names come
+// /case-studies' feedback cards) with its name under it, linking to the client's card on /case-studies
+// (/case-studies#client-<slug>): four equal tiles across the full width from 768px, two by two below that. The names come
 // from content/clients.ts, the order and the words from content/about.ts. Styles: "about: the clients" in
 // styles/about.css.
 export function ClientsStrip({ clients }: { clients: AboutPage["clients"] }) {
@@ -38,7 +38,7 @@ export function ClientsStrip({ clients }: { clients: AboutPage["clients"] }) {
         <ul className="logo-tiles">
           {items.map((c) => (
             <li key={c.slug}>
-              <Link href={`/clients#client-${c.slug}`} className="logo-tile">
+              <Link href={`/case-studies#client-${c.slug}`} className="logo-tile">
                 <span className="logo-tile-mark" data-on={c.logoOn}>
                   <span className="logo-tile-box">
                     <Image

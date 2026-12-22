@@ -48,7 +48,7 @@ Bgentic is an AI consultancy, not a SaaS. The CRM software it works with is a to
   - **No free trial (user, 2026-11-25).** The 14-day trial is no longer offered; don't mention a trial anywhere on the site.
   - The old tiers (Basic $199, Standard $349, Premium $499, with AI credits) are archived in `src/archive/pricing/`, not deleted. Don't restore them without the user's sign-off.
   - The Terms (`content/legal.ts`, locked) still describe the old tiers' included credits and the free trial (clause 05); changing them needs sign-off.
-- **Routes that must keep working:** `/onboarding`, `/terms`, `/privacy` and `app.bgentic.io`.
+- **Routes that must keep working:** `/onboarding`, `/terms`, `/privacy` and `app.bgentic.io`. `/clients` (renamed Case Studies, 2026-12-22) redirects permanently to `/case-studies`.
 - **Quality bar:**
   - WCAG 2.2 AA.
   - Mobile Core Web Vitals: LCP under 2.5 s, INP under 200 ms, CLS under 0.1.
