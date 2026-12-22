@@ -1,7 +1,6 @@
 "use client"
-// The navigation: a sheet of clear glass the full width of the screen, stuck to the top, to the measurements of
-// thefoundryengine.com's (depth.css, "navigation: a glass bar"): the logo and Contact on the edges of the page's
-// content column, the six links centred in small spaced capitals, and on the right the theme switch (a small round
+// The navigation: a floating panel of clear glass, as wide as the page's content column and a little below the top of
+// the window (depth.css, "navigation: a glass bar"): the logo and Contact just inside its edges, the six links centred in small spaced capitals, and on the right the theme switch (a small round
 // button, a sun or a moon), Log in, and Contact, the bar's one filled button in a soft tint of the brand blue.
 // At the top of a page a link is muted until you point at it or are on its page; once the page has moved under the
 // bar they're all at full strength, to stay readable over anything. A thin line under the word marks the link you're

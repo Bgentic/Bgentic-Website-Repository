@@ -91,7 +91,11 @@
   --ring: var(--b-accent);
   --radius: 0.75rem;
 
-  --header-h: 4.25rem;
+  /* the menu bar floats: its gap from the top of the window, its own height, and the two together, which is what a page
+     has to clear */
+  --nav-top: 0.875rem;
+  --nav-h: 4rem;
+  --header-h: calc(var(--nav-top) + var(--nav-h));
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --container: 72rem;
   /* the hero's column, narrower than the page's */

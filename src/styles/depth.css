@@ -133,26 +133,25 @@
   }
 
   /* ------------------------------------------------------------- navigation: a glass bar */
-  /* The bar: a sheet of clear glass the full width of the screen, stuck to the top, to the measurements of
-     thefoundryengine.com's: 68px tall with a hairline at its foot; the links centred, small uppercase labels 36px apart; the actions 12px apart, a
-     30px round theme button, Log in and a 34px pill. The glass runs the full width; what's on it keeps to the page's
-     content column (.container-b), the logo on its left edge and Contact on its right.
+  /* The bar: a floating panel of clear glass, 14px from the top of the window, as wide as the page's content column
+     (.container-b) and 64px tall, with 16px corners. On it, to the measurements of thefoundryengine.com's: the links
+     centred, small uppercase labels 36px apart; the actions 12px apart, a 30px round theme button, Log in and a 34px
+     pill. The logo and Contact sit 24px in from its edges (20px on phones).
      The glass is Apple's recipe (blur 20px, saturation 180%) with less tint than theirs, so what passes under it shows
      as colour and shape. What makes it read as a pane when the page behind is one flat tone is its light: a sheen that
-     falls from the top edge, a lit line along the top, a lit lip just above the dark hairline at its foot, and a soft
-     shade cast on the page. At the top of a page the tint is thin; once the page moves under it, it is as thick as the
+     falls from the top edge, a 1px border with a lit line along its top, and one soft shadow on the page. At the top of a page the tint is thin; once the page moves under it, it is as thick as the
      labels need to clear 4.5:1 over the opposite tone (the navy app window in the light theme, the cream bands in the
      dark one). The values are per theme (here the dark one; theme-light.css re-points them). */
   .nav-shell {
-    --nav-radius: 20px;
+    --nav-radius: 20px; /* the sheet's corner */
     --glass-fill: rgb(12 18 34 / 0.34);
     --glass-fill-on: rgb(10 15 29 / 0.62);
     --glass-solid: color-mix(in srgb, var(--b-surface) 94%, transparent);
     --glass-sheen: linear-gradient(180deg, rgb(148 178 232 / 0.13), rgb(148 178 232 / 0.03) 70%);
     --glass-edge: rgb(0 0 0 / 0.5);
     --glass-rim: rgb(255 255 255 / 0.12);
-    --glass-lip: rgb(255 255 255 / 0.13);
-    --glass-shade: rgb(0 0 0 / 0.28);
+    --glass-line: rgb(255 255 255 / 0.12); /* the bar's border */
+    --glass-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.55);
     --nav-label: color-mix(in srgb, var(--b-ink) 70%, transparent);
     --nav-pill-edge: rgb(251 247 243 / 0.26);
     --nav-cta: rgb(59 130 246 / 0.36);
@@ -164,9 +163,11 @@
     --nav-sheet-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
     --nav-scrim: rgb(0 0 0 / 0.5);
     position: fixed;
-    inset: 0 0 auto 0;
+    inset: var(--nav-top) 0 auto;
     z-index: 60;
-    height: var(--header-h);
+    height: var(--nav-h);
+    /* the page either side of the panel stays clickable */
+    pointer-events: none;
     color: var(--b-ink);
   }
   /* Lifted out of the page change (see "page transitions") only while one runs: a named element is a backdrop root,
@@ -176,17 +177,24 @@
   :where(:root:active-view-transition) .nav-shell {
     view-transition-name: site-nav;
   }
-  /* The links are centred on the window; where there isn't room for that (just above 1024px) the actions keep theirs and
+  /* The links are centred on the panel; where there isn't room for that (just above 1024px) the actions keep theirs and
      the links move over. Below 1024px the links move into the sheet and the bar keeps the logo and the actions. */
   .nav-bar {
-    /* the content column's own edges, never less than 24px from the window's */
-    --nav-pad: max(1.5rem, var(--gutter), (100% - var(--container)) / 2);
+    pointer-events: auto;
     position: relative;
+    width: min(100% - 2 * var(--gutter), var(--container));
     height: 100%;
-    padding-inline: var(--nav-pad);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    border-radius: 1rem;
     display: flex;
     align-items: center;
     gap: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .nav-bar {
+      padding-inline: 1.5rem;
+    }
   }
   @media (min-width: 1024px) {
     .nav-bar {
@@ -204,30 +212,21 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    border-bottom: 1px solid var(--glass-edge);
+    border: 1px solid var(--glass-line);
+    border-radius: inherit;
     background-color: var(--glass-fill);
     background-image: var(--glass-sheen);
+    background-origin: border-box;
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     backdrop-filter: blur(20px) saturate(180%);
     box-shadow:
       inset 0 1px 0 var(--glass-rim),
-      inset 0 -1px 0 var(--glass-lip);
+      var(--glass-shadow);
     transition: background-color 200ms var(--ease-out);
   }
   .nav-shell:is([data-scrolled], [data-open]) .nav-bar::before,
   :where(:root:active-view-transition) .nav-bar::before {
     background-color: var(--glass-fill-on);
-  }
-  /* the shade it casts, a gradient rather than a box-shadow, whose blur thins out towards the sides of the screen */
-  .nav-bar::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    z-index: -1;
-    height: 1.5rem;
-    pointer-events: none;
-    background: linear-gradient(180deg, var(--glass-shade), transparent);
-    mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.35) 40%, transparent);
   }
   /* where the browser can't blur, a near-solid tint keeps the labels readable */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -249,9 +248,6 @@
       background: Canvas;
       border-color: CanvasText;
       box-shadow: none;
-    }
-    .nav-bar::after {
-      display: none;
     }
     .nav-toggle,
     .nav-cta {
@@ -397,7 +393,7 @@
       background: var(--nav-cta-on);
     }
   }
-  /* below 1024px the menu icon, not its 44px button, ends on the column */
+  /* below 1024px the menu icon, not its 44px button, ends on the panel's padding */
   .nav-end > .size-11 {
     margin-right: -0.75rem;
   }
@@ -434,7 +430,7 @@
   .nav-sheet {
     position: absolute;
     top: calc(100% + 0.5rem);
-    inset-inline: var(--nav-pad);
+    inset-inline: 0;
     padding: 0.5rem;
     border: 1px solid var(--glass-edge);
     border-radius: var(--nav-radius);
@@ -454,7 +450,7 @@
   @media (min-width: 640px) {
     .nav-sheet {
       left: auto;
-      width: min(22rem, 100% - 2 * var(--nav-pad));
+      width: 22rem;
       transform-origin: calc(100% - 1.75rem) 0;
     }
   }
